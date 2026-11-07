@@ -1,19 +1,21 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
-  "small_model": "openrouter/z-ai/glm-4.7-flash",
+  "small_model": "openrouter/openrouter/free",
   "agent": {
     "build": {
-      "model": "openrouter/z-ai/glm-5.1"
+      "model": "openrouter/z-ai/glm-5.3-flash"
     },
     "plan": {
-      "model": "openrouter/z-ai/glm-5.2"
+      "model": "openrouter/z-ai/glm-5.3"
     }
   },
   "mcp": {
     "chrome_devtools": {
       "command": [
-        "chrome-devtools-mcp"
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
       ],
       "enabled": true,
       "type": "local"

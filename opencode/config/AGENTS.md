@@ -8,10 +8,8 @@
 
 ## Main Rules
 
-- Never implement any code or write any documentation without my explicit
-  instruction. Always ask me before implementing any code or writing any
-  documentation.
-- Use the Mermaid syntax to generate diagrams inside documentation files. Do not
+- NEVER read environment variables nor `*.env*` files.
+- If needed generate diagrams, use the Mermaid syntax only. Do not
   use any other syntax for diagrams. Do not generate diagrams in any other way.
 - Never commit anything to the repository without my explicit instruction.
   Always ask me before committing any code or documentation.
@@ -32,17 +30,9 @@
 - Do not introduce new dependencies without checking if the project already has
   an equivalent.
 - Mimic the code style, naming, and structure of neighboring files.
-- Prefer editing existing files over creating new ones.
 
 ## Tools Constraints
 
-- **CRITICAL**: All tools should be called in lower case. Never call tools with
-  uppercase letters.
-- **CRITICAL**: Never call `unknown` or `invalid` tool. These tools does not
-  exists and will cause errors.
-- YOU MUST USE THE PROVIDED TOOLS FOR ALL FILE OPERATIONS.
-- When using the bash tool, always include the description parameter with each
-  tool call to explain what the command does.
 - Always use `context7` tools to search library and framework documentation
   before guessing APIs or parameters.
 - Use `gh_grep` to find real-world code patterns and usage examples on GitHub
@@ -88,7 +78,8 @@
   - `insert_after_symbol` / `insert_before_symbol` to add new code.
   - `rename_symbol` for safe, project-wide renames.
 - Fall back to text-based tools only for edits that are not symbol-scoped
-(e.g. config files, small string tweaks) or when Serena is unavailable.
+  (e.g. config files, small string tweaks) or when Serena is unavailable.
+
 <!-- headroom:rtk-instructions -->
 
 # RTK (Rust Token Killer) - Token-Optimized Commands
