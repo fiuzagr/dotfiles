@@ -11,3 +11,8 @@ export XDG_STATE_HOME="$HOME/.local/state"
 
 alias vim="nvim"
 alias tmux="tmux -2"
+
+# Source the Nix profile when installed
+if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+fi

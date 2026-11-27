@@ -29,6 +29,84 @@ exec 1>>"$LOG_FILE" 2>&1
 
 . "$DOTFILES_PATH/helpers.sh"
 
+LEGACY_MODULES="base homebrew build-tools shell local fonts node"
+LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
+LEGACY_MODULES="$LEGACY_MODULES gpg git terminal-tools tmux nvim"
+LEGACY_MODULES="$LEGACY_MODULES ghostty"
+GUI_MODULES="fonts ghostty devtoys"
+
+NIX_CONFIG="experimental-features = nix-command flakes"
+export NIX_CONFIG
+
+# Source the Nix profile when an installation exists on disk
+source_nix_profile() {
+  if [ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+    # shellcheck disable=SC1091
+    . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+  fi
+}
+
+# Install Nix via the Determinate Systems installer when missing
+ensure_nix() {
+  if command -v nix >/dev/null 2>&1; then
+    return 0
+  fi
+  if [ -x /nix/var/nix/profiles/default/bin/nix ]; then
+    log "Using existing Nix installation..."
+    source_nix_profile
+    if command -v nix >/dev/null 2>&1; then
+      return 0
+    fi
+  fi
+  log "Nix not found - installing via Determinate Systems installer..."
+  if ! curl --proto '=https' --tlsv1.2 -sSf -L \
+    https://install.determinate.systems/nix | sh -s -- install; then
+    log_error "Nix installation failed."
+    exit 1
+  fi
+  source_nix_profile
+  if ! command -v nix >/dev/null 2>&1; then
+    log_error "Nix is still unavailable. Reopen your terminal and retry."
+    exit 1
+  fi
+}
+
+# Resolve the flake target for this machine
+detect_home_target() {
+  hm_arch="$(uname -m)"
+  case "$hm_arch" in
+  arm64 | aarch64) hm_arch="aarch64" ;;
+  x86_64 | amd64) hm_arch="x86_64" ;;
+  *)
+    log_error "Unsupported architecture: $hm_arch"
+    exit 1
+    ;;
+  esac
+  if is_macos; then
+    if [ "$hm_arch" != "aarch64" ]; then
+      log_error "Unsupported macOS architecture: $hm_arch"
+      exit 1
+    fi
+    printf '%s\n' "fiuzagr-darwin"
+  elif has_gui; then
+    printf '%s\n' "fiuzagr-linux-desktop"
+  else
+    printf '%s\n' "fiuzagr-linux-headless"
+  fi
+}
+
+# Apply the Home Manager configuration for this machine
+home_switch() {
+  hm_target="$(detect_home_target)"
+  log "Home Manager target: $hm_target"
+  log "Running home-manager switch (first run may take a while)..."
+  if ! nix run "$DOTFILES_PATH"#hm -- \
+    switch --flake "$DOTFILES_PATH#$hm_target"; then
+    log_error "home-manager switch failed."
+    exit 1
+  fi
+}
+
 dotfiles_update() {
   log
   log "$(hr)"
@@ -60,6 +138,17 @@ dotfiles_update() {
 
   git -C "$DOTFILES_PATH" submodule update --init --recursive \
     2>/dev/null || true
+
+  ensure_nix
+
+  log "Updating flake inputs..."
+  if ! nix flake update "$DOTFILES_PATH" >&3 2>&3; then
+    log_error "Failed to update flake inputs."
+    exit 1
+  fi
+
+  log "Applying Home Manager configuration..."
+  home_switch
 
   log
   log "$(fgc green)$(e check) Dotfiles updated!$(fgc end)"
@@ -110,7 +199,7 @@ log "Log file: $LOG_FILE"
 log "$(hr)"
 
 if [ $# -eq 0 ]; then
-  # (re)create .dotfilesrc in full setup
+  # (re)create .dotfilesrc while legacy modules register env files
   echo "#!/usr/bin/env sh" >"$HOME/.dotfilesrc"
   to_dotfilesrc "export DOTFILES_PATH=\"$DOTFILES_PATH\""
   to_dotfilesrc "export DOTFILESRC_PATH=\"$DOTFILESRC_PATH\""
@@ -118,18 +207,14 @@ if [ $# -eq 0 ]; then
   to_dotfilesrc "export DOTFILES_HAS_GUI=\"$DOTFILES_HAS_GUI\""
   to_dotfilesrc "alias dotfiles='sh \$DOTFILES_PATH/setup.sh'"
 
-  # the order here matters!
-  MODULES="base homebrew build-tools shell local fonts node chrome-devtools rustup uv java ssh gpg git terminal-tools tmux nvim ghostty"
-  GUI_MODULES="fonts ghostty devtoys"
-
   log
   log "$(hr)"
-  log 'Performing FULL setup...'
+  log 'Performing FULL setup (home-manager switch + legacy modules)...'
   if [ "$DOTFILES_HAS_GUI" -eq 0 ]; then
-    log 'No GUI detected — GUI modules will be skipped'
+    log 'No GUI detected - GUI modules will be skipped'
     log "GUI modules: $GUI_MODULES"
   fi
-  log "modules: $MODULES"
+  log "legacy modules: $LEGACY_MODULES"
   log
 else
   if [ ! -f "$DOTFILESRC_PATH" ]; then
@@ -137,12 +222,22 @@ else
     exit 1
   fi
 
-  MODULES="$*"
+  LEGACY_MODULES="$*"
+
+  log
+  log "$(hr)"
+  log "Performing selective legacy setup: $LEGACY_MODULES"
+  log
+fi
+
+if [ $# -eq 0 ]; then
+  ensure_nix
+  home_switch
 fi
 
 save_IFS=$IFS
 IFS=' '
-for MODULE in $MODULES; do
+for MODULE in $LEGACY_MODULES; do
   log
   log "$(hr)"
   log "Performing '$MODULE' module setup..."

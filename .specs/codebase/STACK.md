@@ -6,8 +6,10 @@
 
 - **Language:** POSIX Shell (sh)
 - **Shell Support:** bash, zsh (both compatible)
-- **Package Manager (Primary):** Homebrew
-- **Package Manager (Secondary):** apt (Debian/Ubuntu)
+- **Configuration Management:** Nix Home Manager (flake, nixos-unstable)
+- **Package Manager (Primary):** nixpkgs via Home Manager
+- **Package Manager (Secondary):** Homebrew (macOS casks during migration)
+- **Package Manager (Legacy):** apt (Debian/Ubuntu, remaining modules)
 
 ## Shell Configuration
 

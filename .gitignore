@@ -1,5 +1,9 @@
 .sisyphus/
 
+# Nix build results
+/result
+/result-*
+
 *backup*
 *.env*
 *.log

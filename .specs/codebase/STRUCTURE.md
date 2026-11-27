@@ -20,6 +20,10 @@ dotfiles/
 │       ├── TESTING.md
 │       └── INTEGRATIONS.md
 ├── shml/                          # Terminal markup library (submodule)
+├── flake.nix                        # Home Manager flake (nixos-unstable)
+├── flake.lock                       # Pinned flake inputs
+├── home/                            # Home Manager module files
+│   └── default.nix                  # mkHome: system/profile -> homeConfiguration
 ├── .gitignore
 ├── README.md
 ├── setup.sh                       # Main orchestrator script

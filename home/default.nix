@@ -1,0 +1,27 @@
+{
+  nixpkgs,
+  home-manager,
+  system,
+  profile,
+}:
+
+let
+  lib = nixpkgs.lib;
+
+  commonModule =
+    { pkgs, ... }:
+    {
+      home.username = "fiuzagr";
+      home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/fiuzagr" else "/home/fiuzagr";
+      home.stateVersion = "25.05";
+      home.backupFileExtension = "backup";
+    };
+
+  cliModules = [ ];
+
+  guiModules = lib.optionals (profile != "linux-headless") [ ];
+in
+home-manager.lib.homeManagerConfiguration {
+  pkgs = nixpkgs.legacyPackages.${system};
+  modules = [ commonModule ] ++ cliModules ++ guiModules;
+}

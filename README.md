@@ -50,7 +50,7 @@ cd ~/.dotfiles
 sh setup.sh
 ```
 
-**Full Setup** - Installs all modules (auto-skips GUI modules on headless systems):
+**Full Setup** - Installs Nix (if missing), applies the Home Manager configuration and runs remaining legacy modules (auto-skips GUI modules on headless systems):
 ```shell
 sh setup.sh
 ```
@@ -86,8 +86,8 @@ sh test.sh
 |-----------|-----------|---------|
 | **Language** | POSIX Shell (sh) | No bash/zsh-specific features |
 | **Shell Support** | bash, zsh | Both fully compatible |
-| **Primary PM** | Homebrew | Cross-platform (macOS & Linux) |
-| **Secondary PM** | apt | Debian/Ubuntu native packages |
+| **Primary PM** | Nix (Home Manager) | Declarative packages, atomic generations |
+| **Secondary PM** | Homebrew / apt | macOS casks (migration) / remaining Linux modules |
 
 ### Terminal & Prompt
 
@@ -153,6 +153,7 @@ Before running setup.sh, ensure you have:
 - Internet connection
 - Administrator access (for sudo commands)
 - Xcode Command Line Tools will be installed automatically
+- Nix will be installed automatically via the Determinate Systems installer
 
 **Linux (Debian-based):**
 - Internet connection
@@ -167,7 +168,8 @@ Before running setup.sh, ensure you have:
 git clone https://github.com/fiuzagr/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
-# 2. Run full setup (installs all modules)
+# 2. Run full setup (installs Nix if needed, applies Home Manager,
+#    runs remaining legacy modules)
 sh setup.sh
 
 # 3. Start a new shell session (to load configurations)

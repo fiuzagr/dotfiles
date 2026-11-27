@@ -10,6 +10,8 @@ dotfiles/
 ├── helpers.sh            # Core utility functions library
 ├── test.sh               # Test suite
 ├── shml                  # Terminal markup library (submodule)
+├── flake.nix             # Home Manager flake (nixos-unstable pin)
+├── home/                 # Home Manager module files (migration target)
 ├── [module]/
 │   ├── setup.sh          # Module initialization script
 │   └── env               # Module environment variables (optional)
@@ -110,6 +112,7 @@ eval "$(atuin init "$DOTFILES_SHELL")"
 
 **Implementation:**
 - Detects full setup (no args) vs selective module setup (with args)
+- Installs Nix (Determinate installer) when missing, applies Home Manager via `nix run .#hm -- switch`, then runs remaining legacy modules
 - Loads environment variables (DOTFILES_PATH, DOTFILES_OS, DOTFILES_SHELL, DOTFILES_HAS_GUI)
 - Creates/rotates log file
 - Detects GUI availability (`has_gui()`); skips GUI modules on headless systems

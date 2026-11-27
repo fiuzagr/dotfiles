@@ -9,9 +9,11 @@ Cross-platform shell-based dotfiles for macOS & Linux. POSIX sh only. Idempotent
 ### Commands
 
 ```bash
-sh setup.sh                    # Full setup (auto-detects GUI)
-sh setup.sh <module1> <module2> # Selective setup
+sh setup.sh                     # Full setup (Nix bootstrap + HM switch + legacy)
+sh setup.sh <module1> <module2> # Selective legacy module setup
 sh test.sh                      # Run tests
+nix run .#hm -- switch --flake .#fiuzagr-darwin  # Apply HM config directly
+nix flake check                 # Evaluate all HM targets
 ```
 
 ### Two-Phase Setup (Headless Servers)
@@ -28,6 +30,7 @@ On headless systems (no X11/Wayland), GUI modules are automatically skipped:
 **Terminal:** terminal-tools, tmux, ghostty
 **GUI (skipped on headless):** fonts, ghostty, devtoys
 **Optional:** opencode, android, gpg, ssh, java
+**Migration:** modules move to `home/<module>.nix`; the `LEGACY_MODULES` list in setup.sh shrinks per commit
 
 ---
 
