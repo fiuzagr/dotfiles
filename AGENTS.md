@@ -19,14 +19,14 @@ sh test.sh                      # Run tests
 On headless systems (no X11/Wayland), GUI modules are automatically skipped:
 
 - **Phase 1:** `sh setup.sh` — installs all CLI/TUI modules
-- **Phase 2:** After adding a desktop, `sh setup.sh fonts flatpak ghostty` — installs GUI modules
+- **Phase 2:** After adding a desktop, `sh setup.sh fonts ghostty` — installs GUI modules
 
 ### Modules
 
 **System:** base, shell, local, fonts, homebrew
-**Development:** git, nvim, node, chrome-devtools, rustup, uv, docker, build-tools
+**Development:** git, nvim, node, chrome-devtools, rustup, uv, build-tools
 **Terminal:** terminal-tools, tmux, ghostty
-**GUI (skipped on headless):** fonts, flatpak, ghostty, alacritty, devtoys
+**GUI (skipped on headless):** fonts, ghostty, devtoys
 **Optional:** opencode, android, gpg, ssh, java
 
 ---

@@ -46,11 +46,6 @@
 | `tldr` | `tealdeer` | Native |
 | `uname/sysinfo` | `fastfetch` | Native |
 
-## Containerization & Virtualization
-
-- **Container Runtime:** Docker Desktop
-- **Container Build:** Buildx (included with Docker)
-
 ## API & Development
 
 - **OpenCode AI Integration:** opencode CLI
@@ -65,7 +60,6 @@
 ## Development Platform (Optional Modules)
 
 - **Android Development:** Android SDK, emulator
-- **Linux Packages:** Flatpak
 - **GUI Tools:** DevToys
 - **Markup Language:** YAML/JSON/XML processing (yq)
 

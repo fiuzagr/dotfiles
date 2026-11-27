@@ -207,7 +207,7 @@ base → homebrew → build-tools → shell → [other modules]
 - **Package manager setup** (homebrew, build-tools, node, rustup, uv): Tools and package managers
 - **Tool configuration** (nvim, git, tmux, etc.): Per-tool
 - **System setup** (base, fonts, local): System-wide configuration
-- **Optional features** (devtoys, opencode, flatpak): Can be enabled/disabled
+- **Optional features** (devtoys, opencode): Can be enabled/disabled
 
 ## Error Handling Strategy
 
@@ -267,11 +267,11 @@ is_headless() {
 - Linux: checks `$XDG_SESSION_TYPE` (systemd/elogind), falls back to `$DISPLAY`
 - SSH sessions without X forwarding: correctly detected as headless
 
-**GUI Modules:** `fonts`, `flatpak`, `ghostty`, `alacritty`, `devtoys`
+**GUI Modules:** `fonts`, `ghostty`, `devtoys`
 
 **Two-Phase Setup:**
 - Phase 1 (headless server): `sh setup.sh` auto-skips GUI modules
-- Phase 2 (after adding desktop): `sh setup.sh fonts flatpak ghostty` installs GUI modules
+- Phase 2 (after adding desktop): `sh setup.sh fonts ghostty` installs GUI modules
 - Each GUI module also has an internal guard: `if is_headless; then return 0; fi`
 
 **Pattern Details:**
@@ -283,6 +283,5 @@ is_headless() {
 
 **Modules that adapt behavior based on GUI availability:**
 
-- **docker**: installs Docker Desktop (`brew --cask`) on GUI, Docker CLI + engine + buildx + compose on headless
 - **android**: installs cmdline-tools, platform-tools, build-tools, NDK on all systems; skips emulator + system-images on headless
 - **build-tools**: skips `xsel`/`xclip` (clipboard) and X11/graphics libs (`freetype`, `fontconfig`, `libxcb`, `libxkbcommon`) on headless Linux

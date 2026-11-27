@@ -36,7 +36,7 @@ development environments on new machines.
 
 **v1 includes:**
 
-- 20+ modules covering shell, git, nvim, docker, terminal tools, etc.
+- 20+ modules covering shell, git, nvim, terminal tools, etc.
 - Cross-platform support (macOS + Debian-based Linux)
 - Idempotent setup scripts (safe to run multiple times)
 - Shell-agnostic configuration (bash and zsh)

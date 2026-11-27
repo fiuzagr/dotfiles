@@ -1,6 +1,6 @@
 # Project State
 
-**Last Updated:** 2025-02-18
+**Last Updated:** 2026-11-27
 
 ## Current Session Status
 
@@ -55,8 +55,8 @@ Explored complete codebase structure:
 **Total Modules:** 20+
 - Core: base, shell, local, fonts, homebrew
 - Development: git, node, rustup, uv, nvim
-- Tools: terminal-tools, tmux, ghostty, docker
-- Optional: devtoys, opencode, flatpak, android, gpg, ssh
+- Tools: terminal-tools, tmux, ghostty
+- Optional: devtoys, opencode, android, gpg, ssh
 
 **Key Files:**
 - setup.sh (114 lines) - Main orchestrator
@@ -73,6 +73,10 @@ Explored complete codebase structure:
 - Homebrew + apt package managers
 - npm, Cargo, uv, etc. for language package managers
 - Git integration with opencode
+
+## Recent Changes (Nov 2026)
+
+- **Phase 0 (Home Manager migration):** Removed the `docker`, `flatpak` and `alacritty` modules and updated all references (setup.sh, README, Brewfile, specs). Docker and Flatpak are out of project scope; Alacritty was unused.
 
 ## Recent Changes (Feb 2025)
 

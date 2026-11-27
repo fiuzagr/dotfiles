@@ -57,7 +57,7 @@ sh setup.sh
 
 **Selective Setup** - Install specific modules after full setup:
 ```shell
-sh setup.sh node nvim docker
+sh setup.sh node nvim
 ```
 
 **Two-Phase Setup (Headless Servers):**
@@ -65,7 +65,7 @@ sh setup.sh node nvim docker
 On headless systems (no X11/Wayland), GUI modules are automatically skipped:
 
 - **Phase 1:** `sh setup.sh` — installs all CLI/TUI modules
-- **Phase 2:** After adding a desktop, `sh setup.sh fonts flatpak ghostty` — installs GUI modules
+- **Phase 2:** After adding a desktop, `sh setup.sh fonts ghostty` — installs GUI modules
 
 **Test your setup:**
 ```shell
@@ -105,7 +105,6 @@ sh test.sh
 |------|---------|--------------|
 | **Git + GitHub CLI** | Version control & GitHub integration | brew install git gh |
 | **Neovim** | Modern Vim editor with LazyVim | brew install nvim |
-| **Docker Desktop** | Containerization | brew install docker |
 | **FZF** | Fuzzy finder utility | brew install fzf |
 | **Ripgrep** | Fast grep replacement | brew install ripgrep |
 
@@ -138,7 +137,6 @@ Modern replacements for traditional Unix tools:
 |--------|---------|
 | **OpenCode** | AI agent integration & skills |
 | **DevToys** | Developer utility tools |
-| **Flatpak** | Universal app packaging |
 | **Android SDK** | Android development |
 | **GPG** | Encryption & signing |
 | **SSH** | Remote access & keys |
@@ -196,7 +194,7 @@ dotfiles
 
 **Install specific modules only**:
 ```shell
-sh ~/.dotfiles/setup.sh node nvim docker
+sh ~/.dotfiles/setup.sh node nvim
 ```
 
 ---
@@ -224,7 +222,6 @@ All modules are located in `~/.dotfiles/[module-name]/` with a `setup.sh` script
 | **node** | Node.js, npm, nvm setup | `sh setup.sh node` |
 | **rustup** | Rust toolchain | `sh setup.sh rustup` |
 | **uv** | Python package manager | `sh setup.sh uv` |
-| **docker** | Docker (Desktop on GUI, CLI+engine on headless) | `sh setup.sh docker` |
 
 ### Terminal & Tools
 
@@ -239,9 +236,7 @@ All modules are located in `~/.dotfiles/[module-name]/` with a `setup.sh` script
 | Module | Purpose | Install Command |
 |--------|---------|-----------------|
 | **fonts** | Nerd Fonts (FiraCode, JetBrainsMono) | `sh setup.sh fonts` |
-| **flatpak** | Flatpak container system (Linux) | `sh setup.sh flatpak` |
 | **ghostty** | Ghostty terminal config | `sh setup.sh ghostty` |
-| **alacritty** | Alacritty terminal config | `sh setup.sh alacritty` |
 | **devtoys** | Developer utility tools | `sh setup.sh devtoys` |
 
 ### Optional/Specialized
@@ -258,9 +253,9 @@ All modules are located in `~/.dotfiles/[module-name]/` with a `setup.sh` script
 Modules run in dependency order during full setup. Order matters because:
 
 ```
-base → shell → local → fonts → homebrew → flatpak → node → rustup → 
+base → shell → local → fonts → homebrew → node → rustup → 
 uv → ssh → gpg → git → terminal-tools → tmux → nvim → ghostty → 
-docker → android → devtoys → opencode
+android → devtoys → opencode
 ```
 
 - `base` installs system dependencies
@@ -334,7 +329,6 @@ This dotfiles system integrates with multiple external services and tools:
 ### Development Services
 
 - **GitHub CLI** (gh) - GitHub integration from terminal
-- **Docker** - Container runtime
 - **Android SDK** - Android development tools
 
 ### Terminal & Prompt Tools
@@ -354,7 +348,6 @@ This dotfiles system integrates with multiple external services and tools:
 ### Editor & IDE
 
 - **Neovim** - Modern Vim with LazyVim distribution
-- **Alacritty** - GPU-accelerated terminal emulator
 
 ### Configuration Management
 

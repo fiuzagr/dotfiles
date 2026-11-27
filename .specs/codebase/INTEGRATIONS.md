@@ -29,7 +29,6 @@ eval "$("$BREW_PREFIX"/bin/brew shellenv)"
 - All primary development tools
 - nvim, git, gh, tmux, ghostty
 - Starship, atuin, carapace, fzf, ripgrep, bat, eza
-- Docker Desktop
 - nvm, deno, bun
 - Node.js, rustup
 
@@ -437,34 +436,6 @@ create_symlink "$DOTFILES_PATH/ghostty/config" "$HOME/.config/ghostty/config"
 
 ## System Integration
 
-### Docker Desktop
-
-**Service:** https://www.docker.com/products/docker-desktop
-
-**Purpose:** Container runtime
-
-**Implementation:** `docker/setup.sh`
-
-**Setup:**
-
-```sh
-brew install docker
-```
-
-### Flatpak
-
-**Service:** https://flatpak.org
-
-**Purpose:** Universal application packaging (Linux)
-
-**Implementation:** `flatpak/setup.sh`
-
-**Setup:**
-
-```sh
-brew install flatpak
-```
-
 ### Android SDK
 
 **Service:** https://developer.android.com
@@ -571,4 +542,3 @@ ls -l ~/.config/app  # Should show -> .../dotfiles/module/config
 | OpenCode | ~/.config/opencode | dotfiles/opencode/config |
 | Tmux | ~/.config/tmux | dotfiles/tmux/config |
 | SSH | ~/.ssh | System default |
-| Docker | ~/.docker | System default |

@@ -104,12 +104,6 @@ dotfiles/
 │   ├── setup.sh
 │   └── config
 │
-├── docker/                        # Docker Desktop setup
-│   └── setup.sh
-│
-├── flatpak/                       # Flatpak container system setup
-│   └── setup.sh
-│
 ├── android/                       # Android SDK setup
 │   ├── setup.sh
 │   └── env
@@ -168,7 +162,6 @@ dotfiles/
 | **node** | JavaScript runtime | setup.sh, env |
 | **rustup** | Rust toolchain | setup.sh |
 | **uv** | Python package manager | setup.sh, env |
-| **docker** | Containerization | setup.sh |
 
 ### Category: Optional/Specialized
 
@@ -177,7 +170,6 @@ dotfiles/
 | **opencode** | AI agent integration | setup.sh, config/ |
 | **llm** | Natural language to shell commands | setup.sh, env |
 | **devtoys** | Developer tools | setup.sh |
-| **flatpak** | Container system | setup.sh |
 | **android** | Android development | setup.sh, env |
 | **gpg** | GPG/PGP encryption | setup.sh |
 | **ssh** | SSH configuration | setup.sh |
@@ -200,7 +192,6 @@ dotfiles/
 ### Editor Configuration
 
 - **Neovim:** ~/.config/nvim/lua → symlink to nvim/lazyvim/lua/
-- **Alacritty:** ~/.config/alacritty/alacritty.toml → symlink
 - **Starship:** ~/.config/starship.toml → symlink to terminal-tools/starship.toml
 
 ### Local Scripts & Binaries
@@ -298,7 +289,7 @@ sh setup.sh
 **Module order matters (see setup.sh line 60):**
 
 ```
-base → homebrew → build-tools → shell → local → fonts → flatpak → node → rustup → uv → ssh → gpg → git → terminal-tools → tmux → nvim → ghostty → docker → android → devtoys → opencode
+base → homebrew → build-tools → shell → local → fonts → node → rustup → uv → ssh → gpg → git → terminal-tools → tmux → nvim → ghostty → android → devtoys → opencode
 ```
 
 This ensures dependencies are installed before modules that need them.
