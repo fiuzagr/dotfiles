@@ -29,7 +29,7 @@ exec 1>>"$LOG_FILE" 2>&1
 
 . "$DOTFILES_PATH/helpers.sh"
 
-LEGACY_MODULES="base homebrew build-tools local fonts node"
+LEGACY_MODULES="base homebrew build-tools fonts node"
 LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
 LEGACY_MODULES="$LEGACY_MODULES gpg git tmux nvim"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"

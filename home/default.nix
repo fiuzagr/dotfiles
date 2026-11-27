@@ -19,6 +19,7 @@ let
     };
 
   cliModules = [
+    ./local.nix
     ./shell.nix
     ./terminal-tools.nix
   ];
