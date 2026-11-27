@@ -31,7 +31,7 @@ exec 1>>"$LOG_FILE" 2>&1
 
 LEGACY_MODULES="base homebrew fonts node"
 LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
-LEGACY_MODULES="$LEGACY_MODULES tmux nvim"
+LEGACY_MODULES="$LEGACY_MODULES nvim"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"
 GUI_MODULES="fonts ghostty devtoys"
 
