@@ -45,6 +45,7 @@
         hm = {
           type = "app";
           program = "${home-manager.packages.${system}.home-manager}/bin/home-manager";
+          meta.description = "Run home-manager";
         };
       });
 

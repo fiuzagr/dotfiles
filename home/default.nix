@@ -12,12 +12,16 @@ let
     { pkgs, ... }:
     {
       home.username = "fiuzagr";
-      home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/fiuzagr" else "/home/fiuzagr";
+      home.homeDirectory =
+        if pkgs.stdenv.hostPlatform.isDarwin then "/Users/fiuzagr" else "/home/fiuzagr";
       home.stateVersion = "25.05";
       home.backupFileExtension = "backup";
     };
 
-  cliModules = [ ./terminal-tools.nix ];
+  cliModules = [
+    ./shell.nix
+    ./terminal-tools.nix
+  ];
 
   guiModules = lib.optionals (profile != "linux-headless") [ ];
 in
