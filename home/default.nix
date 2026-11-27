@@ -23,6 +23,7 @@ let
   cliModules = [
     ./build-tools.nix
     ./git.nix
+    ./gpg.nix
     ./local.nix
     ./shell.nix
     ./terminal-tools.nix

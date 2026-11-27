@@ -383,9 +383,9 @@ create_symlink "$DOTFILES_PATH/ghostty/config" "$HOME/.config/ghostty/config"
 
 **Purpose:** Encryption and signing
 
-**Implementation:** `gpg/setup.sh`
+**Implementation:** `home/gpg.nix`
 
-**Setup:** Installs GPG via brew
+**Setup:** `home.packages` installs gnupg; `home.file` manages `~/.gnupg/gpg-agent.conf` (cache TTLs). Key generation and the signing key bootstrap run imperatively in setup.sh.
 
 ### SSH
 
