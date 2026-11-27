@@ -135,38 +135,29 @@ brew install uv
 
 **Purpose:** GitHub interactions from terminal
 
-**Implementation:** `git/setup.sh`
+**Implementation:** `home/git.nix`
 
 **Setup:**
 
-```sh
-brew install git
-brew install gh
+```nix
+home.packages = [ pkgs.gh ];
 ```
 
 **Configuration:**
 
-- User name and email (interactive prompt)
-- Global gitconfig at ~/.gitconfig
-- Includes dotfiles git config
+- User name and email in `~/.config/git/personal` (unmanaged, written by the setup.sh imperative phase)
+- HM-managed ~/.gitconfig including the dotfiles git config
 
 ### Git Configuration
 
-**Implementation:** `git/setup.sh`
+**Implementation:** `home/git.nix`
 
 **Files:**
 
-- `git/gitconfig` - Global git aliases and settings
-- `git/gitignore` - Global ignore patterns
-- `git/git_template/` - Hooks for all repos
-
-**Config Includes:**
-
-```sh
-git config --global include.path "$DOTFILES_PATH/git/gitconfig"
-git config --global core.excludesfile "$DOTFILES_PATH/git/gitignore"
-git config --global init.templatedir "$DOTFILES_PATH/git/git_template"
-```
+- `git/gitconfig` - Global git aliases and settings (included via `programs.git.includes`)
+- `git/gitignore` - Global ignore patterns (`core.excludesfile`)
+- `git/git_template/` - Hooks for all repos (`init.templatedir`)
+- `~/.config/git/personal` - Unmanaged identity and signing key include
 
 **Key Aliases:**
 

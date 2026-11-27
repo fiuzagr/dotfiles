@@ -161,7 +161,7 @@ dotfiles/
 
 | Module | Purpose | Key Files |
 |--------|---------|-----------|
-| **git** | Version control | setup.sh, gitconfig, gitignore, git_template/ |
+| **git** | Version control | gitconfig, gitignore, git_template/ |
 | **nvim** | Code editor | setup.sh, lazyvim/lua/ |
 | **node** | JavaScript runtime | setup.sh, env |
 | **rustup** | Rust toolchain | setup.sh |
@@ -188,10 +188,10 @@ dotfiles/
 
 ### Git Configuration
 
-- **User config:** ~/.gitconfig (created by setup.sh)
-- **Global includes:** Points to $DOTFILES_PATH/git/gitconfig
-- **Ignore rules:** $DOTFILES_PATH/git/gitignore
-- **Templates:** $DOTFILES_PATH/git/git_template/ hooks
+- **User config:** ~/.gitconfig (Home Manager managed)
+- **Global includes:** ~/.config/git/personal (unmanaged) and git/gitconfig via store path
+- **Ignore rules:** git/gitignore via store path (core.excludesfile)
+- **Templates:** git/git_template/ via store path (init.templatedir)
 
 ### Editor Configuration
 
@@ -272,7 +272,7 @@ skills/
 | ~/.dotfilesrc | Main env exports | setup.sh (main) |
 | ~/.bashrc | Bash shell config | to_bashrc() |
 | ~/.zshrc | Zsh shell config | to_zshrc() |
-| ~/.gitconfig | Git user config | git/setup.sh |
+| ~/.gitconfig | Git user config | home/git.nix (Home Manager) |
 | ~/.config/nvim/lua | Neovim config | nvim/setup.sh (symlink) |
 | ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix (Home Manager) |
 | ~/.config/ghostty/config | Ghostty config | ghostty/setup.sh (symlink) |

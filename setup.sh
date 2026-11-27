@@ -31,7 +31,7 @@ exec 1>>"$LOG_FILE" 2>&1
 
 LEGACY_MODULES="base homebrew fonts node"
 LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
-LEGACY_MODULES="$LEGACY_MODULES gpg git tmux nvim"
+LEGACY_MODULES="$LEGACY_MODULES gpg tmux nvim"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"
 GUI_MODULES="fonts ghostty devtoys"
 
@@ -104,6 +104,121 @@ home_switch() {
     switch --flake "$DOTFILES_PATH#$hm_target"; then
     log_error "home-manager switch failed."
     exit 1
+  fi
+}
+
+# Interactive Git identity bootstrap writing the unmanaged personal include
+bootstrap_git_identity() {
+  if [ -s "$HOME/.config/git/personal" ]; then
+    return 0
+  fi
+  if git config --get user.name >/dev/null 2>&1 && \
+    git config --get user.email >/dev/null 2>&1; then
+    return 0
+  fi
+
+  log
+  log "Enter your name for GIT:"
+  while [ -z "$NAME" ]; do
+    IFS= read -r NAME </dev/tty || exit 1
+  done
+
+  log "Enter your email OR GitHub username for GIT:"
+  while [ -z "$EMAIL" ]; do
+    IFS= read -r EMAIL </dev/tty || exit 1
+  done
+  log
+
+  case "$EMAIL" in
+    *@*) ;;
+    *) EMAIL="${EMAIL}@users.noreply.github.com" ;;
+  esac
+
+  mkdir -p "$HOME/.config/git"
+  git config --file "$HOME/.config/git/personal" user.name "$NAME"
+  git config --file "$HOME/.config/git/personal" user.email "$EMAIL"
+  log "Git identity written to ~/.config/git/personal"
+}
+
+# Interactive GPG key bootstrap for Git signing (idempotent)
+bootstrap_gpg() {
+  GIT_NAME=$(git config --get user.name 2>/dev/null || true)
+  GIT_EMAIL=$(git config --get user.email 2>/dev/null || true)
+  if [ -z "$GIT_NAME" ] || [ -z "$GIT_EMAIL" ]; then
+    log_error "Git identity missing for GPG bootstrap."
+    exit 1
+  fi
+
+  if ! gpg --list-secret-keys "$GIT_EMAIL" 2>/dev/null | grep -q "sec"; then
+    log
+    log "Enter a passphrase for your GPG key:"
+    _gp_stty=$(stty -g </dev/tty 2>/dev/null)
+    stty -echo </dev/tty 2>/dev/null
+    IFS= read -r GPG_PASSPHRASE </dev/tty || {
+      stty "$_gp_stty" </dev/tty 2>/dev/null
+      exit 1
+    }
+    stty "$_gp_stty" </dev/tty 2>/dev/null
+    log
+    log "Confirm passphrase:"
+    stty -echo </dev/tty 2>/dev/null
+    IFS= read -r GPG_PASSPHRASE_CONFIRM </dev/tty || {
+      stty "$_gp_stty" </dev/tty 2>/dev/null
+      exit 1
+    }
+    stty "$_gp_stty" </dev/tty 2>/dev/null
+    log
+
+    if [ "$GPG_PASSPHRASE" != "$GPG_PASSPHRASE_CONFIRM" ]; then
+      log_error "Passphrases do not match."
+      exit 1
+    fi
+
+    if [ -n "$GPG_PASSPHRASE" ]; then
+      _gpg_passphrase_line="Passphrase: $GPG_PASSPHRASE"
+    else
+      _gpg_passphrase_line="%no-protection"
+    fi
+
+    log 'Generating Ed25519 GPG key for Git signing...'
+    gpg --batch --generate-key <<EOF
+%echo Generating GPG key for Git signing
+Key-Type: eddsa
+Key-Curve: Ed25519
+Key-Usage: cert
+Subkey-Type: eddsa
+Subkey-Curve: Ed25519
+Subkey-Usage: sign
+Name-Real: $GIT_NAME
+Name-Email: $GIT_EMAIL
+Expire-Date: 3y
+$_gpg_passphrase_line
+%commit
+%echo done
+EOF
+
+    unset GPG_PASSPHRASE GPG_PASSPHRASE_CONFIRM
+    log 'GPG key generated.'
+  fi
+
+  mkdir -p "$HOME/.gnupg"
+  chmod 700 "$HOME/.gnupg"
+
+  gpgconf --kill gpg-agent 2>/dev/null || true
+  gpgconf --launch gpg-agent 2>/dev/null || true
+
+  if ! git config --get user.signingkey >/dev/null 2>&1; then
+    SIGNING_KEY=$(gpg --list-secret-keys --with-colons 2>/dev/null \
+      | grep '^fpr:' | tail -1 | cut -d: -f10)
+    if [ -n "$SIGNING_KEY" ]; then
+      git config --file "$HOME/.config/git/personal" \
+        user.signingkey "$SIGNING_KEY"
+      log "Signing key configured: $SIGNING_KEY"
+      log
+      log "Add your GPG public key to GitHub for verified commits:"
+      log "  gpg --armor --export $SIGNING_KEY"
+      log
+    fi
   fi
 }
 
@@ -284,6 +399,11 @@ for MODULE in $LEGACY_MODULES; do
   fi
 done
 IFS=$save_IFS
+
+if [ $# -eq 0 ]; then
+  bootstrap_git_identity
+  bootstrap_gpg
+fi
 
 log
 log "$(hr)"

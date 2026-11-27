@@ -82,6 +82,7 @@ Explored complete codebase structure:
 - **Phase 1 shell:** Migrated to `home/shell.nix` (programs.bash/zsh, sessionVariables, shellAliases); `initExtra` bridges to `.dotfilesrc` for remaining legacy env files, keeps the `~/.envrc` escape hatch and sources the Nix profile; removed the `to_shell_rc` injection from setup.sh.
 - **Phase 1 local:** Migrated to `home/local.nix` (`builtins.readDir ../local/bin` maps tracked scripts into `~/.local/bin`, `sessionPath` added); fixed missing exec bits on `ssh-tunnel`/`stop-process`; dotfiles like `.gitignore` and untracked local scripts are no longer linked.
 - **Phase 1 build-tools:** Migrated to `home/build-tools.nix` (cmake, pkg-config, python3, stow, unzip, wget; xsel/xclip on Linux GUI via `gui` extraSpecialArg). The legacy X11/graphics libs (freetype, fontconfig, libxcb, libxkbcommon) were intentionally not carried over per plan.
+- **Phase 1 git:** Migrated to `home/git.nix` (programs.git with includes for the store-managed gitconfig and the unmanaged `~/.config/git/personal`, excludesfile/templatedir via store paths, gh + gnupg packages). Git identity and GPG keygen/signing-key bootstrap moved to imperative functions in setup.sh; the identity and signing key now live in `~/.config/git/personal` instead of the HM-managed ~/.gitconfig.
 
 ## Recent Changes (Feb 2025)
 
