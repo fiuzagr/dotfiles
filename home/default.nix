@@ -30,6 +30,7 @@ let
     ./shell.nix
     ./terminal-tools.nix
     ./tmux.nix
+    ./uv.nix
   ];
 
   guiModules = lib.optionals (profile != "linux-headless") [ ];

@@ -89,6 +89,7 @@ Explored complete codebase structure:
 - **Decision change (user, Nov 2026):** nvm and jenv are absent from nixpkgs; instead of vendoring, version managers were dropped (re-opens plan decision 6). Node.js comes from nixpkgs directly; JAVA_HOME is fixed to the nix JDK home. Global npm packages under `~/.nvm` and `~/.jenv` state become unused.
 - **Phase 1 node:** Migrated to `home/node.nix` (nodejs 24 LTS, deno, bun from nixpkgs; no shell init, no first-run bootstrap).
 - **Phase 1 rustup:** Migrated to `home/rustup.nix` (rustup package); stable toolchain bootstrap moved to the setup.sh imperative phase (first-run only).
+- **Phase 1 uv:** Migrated to `home/uv.nix` (uv package; dynamic bash/zsh completions verified working and appended to the shell init via `mkAfter`).
 
 ## Recent Changes (Feb 2025)
 

@@ -113,15 +113,15 @@ home.packages = [ pkgs.rustup ];
 
 **Purpose:** Fast Python package manager
 
-**Implementation:** `uv/setup.sh`
+**Implementation:** `home/uv.nix`
 
 **Setup:**
 
-```sh
-brew install uv
+```nix
+home.packages = [ pkgs.uv ];
 ```
 
-**Configuration:** `uv/env`
+**Configuration:** dynamic shell completions for bash and zsh are appended to the shell init via `mkAfter`
 
 ## Git Integration
 
