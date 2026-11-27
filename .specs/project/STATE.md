@@ -90,6 +90,7 @@ Explored complete codebase structure:
 - **Phase 1 node:** Migrated to `home/node.nix` (nodejs 24 LTS, deno, bun from nixpkgs; no shell init, no first-run bootstrap).
 - **Phase 1 rustup:** Migrated to `home/rustup.nix` (rustup package); stable toolchain bootstrap moved to the setup.sh imperative phase (first-run only).
 - **Phase 1 uv:** Migrated to `home/uv.nix` (uv package; dynamic bash/zsh completions verified working and appended to the shell init via `mkAfter`).
+- **Phase 1 java:** Migrated to `home/java.nix` (jdk17 = Zulu on darwin, flat layout verified: `JAVA_HOME` fixed to the nix store home, JDK `bin` added via `sessionPath`; jenv dropped per the Nov 2026 decision, `~/.jenv` state becomes unused).
 
 ## Recent Changes (Feb 2025)
 

@@ -24,6 +24,7 @@ let
     ./build-tools.nix
     ./git.nix
     ./gpg.nix
+    ./java.nix
     ./local.nix
     ./node.nix
     ./nvim.nix
