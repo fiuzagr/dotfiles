@@ -215,7 +215,7 @@ dotfiles/
 
 - **Location:** ~/.config/opencode/skills/
 - **Sourced from:** opencode/config/skills/
-- **Setup by:** opencode/setup.sh module
+- **Setup by:** home/opencode.nix (Home Manager)
 
 ## Special Directories
 
@@ -252,7 +252,7 @@ dotfiles/
 
 ### `opencode/config/skills/`
 
-**Purpose:** AI agent skills installed by opencode/setup.sh
+**Purpose:** AI agent skills mapped by home/opencode.nix
 
 **Structure:**
 

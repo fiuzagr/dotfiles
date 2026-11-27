@@ -182,21 +182,15 @@ home.packages = [ pkgs.gh ];
 
 **Purpose:** AI agent for development tasks
 
-**Implementation:** `opencode/setup.sh`
+**Implementation:** `home/opencode.nix`
 
 **Setup:**
 
-```sh
-brew install anomalyco/tap/opencode
-# OR
-brew install oven-sh/bun/bun
+```nix
+home.packages = [ pkgs.opencode ];
 ```
 
-**Configuration:** `opencode/config/`
-
-```sh
-create_symlink "$DOTFILES_PATH/opencode/config" "$HOME/.config/opencode"
-```
+**Configuration:** `opencode/config/` source files are mapped individually into the real `~/.config/opencode/` directory via `xdg.configFile`; `node_modules`, `package.json` and `bun.lock` stay runtime-managed (untracked, installed by opencode/bun)
 
 **Settings:**
 
@@ -402,7 +396,7 @@ create_symlink "$DOTFILES_PATH/ghostty/config" "$HOME/.config/ghostty/config"
 
 **Purpose:** Quick code snippets and text transformations
 
-**Implementation:** `opencode/setup.sh`
+**Implementation:** inactive (was `opencode/setup.sh`, commented out; not migrated)
 
 **Setup:**
 
@@ -418,7 +412,7 @@ xattr -cr /Applications/Quotio.app
 
 **Purpose:** Clipboard access in Linux
 
-**Implementation:** `opencode/setup.sh`
+**Implementation:** inactive (was `opencode/setup.sh`, commented out; not migrated)
 
 **Setup:**
 

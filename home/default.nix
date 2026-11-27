@@ -28,6 +28,7 @@ let
     ./local.nix
     ./node.nix
     ./nvim.nix
+    ./opencode.nix
     ./shell.nix
     ./terminal-tools.nix
     ./tmux.nix
