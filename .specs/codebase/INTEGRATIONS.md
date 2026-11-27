@@ -97,15 +97,15 @@ npx --yes @tech-leads-club/agent-skills install
 
 **Purpose:** Rust package manager
 
-**Implementation:** `rustup/setup.sh`
+**Implementation:** `home/rustup.nix`
 
 **Setup:**
 
-```sh
-brew install rustup
+```nix
+home.packages = [ pkgs.rustup ];
 ```
 
-**Configuration:** Automatic via rustup
+**Configuration:** Toolchain state stays in `~/.rustup`; the stable toolchain is installed by the setup.sh imperative first-run bootstrap
 
 ### UV (Python)
 

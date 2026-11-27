@@ -88,6 +88,7 @@ Explored complete codebase structure:
 - **Phase 1 nvim:** Migrated to `home/nvim.nix` (neovim package, `xdg.configFile` for init.lua and lua from the store; `lazy-lock.json` stays runtime-managed in the real config directory).
 - **Decision change (user, Nov 2026):** nvm and jenv are absent from nixpkgs; instead of vendoring, version managers were dropped (re-opens plan decision 6). Node.js comes from nixpkgs directly; JAVA_HOME is fixed to the nix JDK home. Global npm packages under `~/.nvm` and `~/.jenv` state become unused.
 - **Phase 1 node:** Migrated to `home/node.nix` (nodejs 24 LTS, deno, bun from nixpkgs; no shell init, no first-run bootstrap).
+- **Phase 1 rustup:** Migrated to `home/rustup.nix` (rustup package); stable toolchain bootstrap moved to the setup.sh imperative phase (first-run only).
 
 ## Recent Changes (Feb 2025)
 

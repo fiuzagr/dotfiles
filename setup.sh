@@ -30,7 +30,7 @@ exec 1>>"$LOG_FILE" 2>&1
 . "$DOTFILES_PATH/helpers.sh"
 
 LEGACY_MODULES="base homebrew fonts"
-LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
+LEGACY_MODULES="$LEGACY_MODULES chrome-devtools uv java ssh"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"
 GUI_MODULES="fonts ghostty devtoys"
 
@@ -221,6 +221,18 @@ EOF
   fi
 }
 
+# First-run Rust stable toolchain bootstrap (idempotent)
+bootstrap_rustup() {
+  command -v rustup >/dev/null 2>&1 || return 0
+  if [ -d "$HOME/.rustup" ] && \
+    [ -n "$(ls "$HOME/.rustup/toolchains" 2>/dev/null)" ]; then
+    return 0
+  fi
+  log 'Installing Rust stable toolchain...'
+  rustup update stable
+  rustup default stable
+}
+
 dotfiles_update() {
   log
   log "$(hr)"
@@ -402,6 +414,7 @@ IFS=$save_IFS
 if [ $# -eq 0 ]; then
   bootstrap_git_identity
   bootstrap_gpg
+  bootstrap_rustup
 fi
 
 log
