@@ -81,6 +81,7 @@ Explored complete codebase structure:
 - **Phase 1 terminal-tools:** Migrated to `home/terminal-tools.nix` (starship/atuin/direnv/fzf/zoxide/carapace modules, nixpkgs packages, cat/cd shims); removed the legacy setup and env, kept `starship.toml` as the single source of truth.
 - **Phase 1 shell:** Migrated to `home/shell.nix` (programs.bash/zsh, sessionVariables, shellAliases); `initExtra` bridges to `.dotfilesrc` for remaining legacy env files, keeps the `~/.envrc` escape hatch and sources the Nix profile; removed the `to_shell_rc` injection from setup.sh.
 - **Phase 1 local:** Migrated to `home/local.nix` (`builtins.readDir ../local/bin` maps tracked scripts into `~/.local/bin`, `sessionPath` added); fixed missing exec bits on `ssh-tunnel`/`stop-process`; dotfiles like `.gitignore` and untracked local scripts are no longer linked.
+- **Phase 1 build-tools:** Migrated to `home/build-tools.nix` (cmake, pkg-config, python3, stow, unzip, wget; xsel/xclip on Linux GUI via `gui` extraSpecialArg). The legacy X11/graphics libs (freetype, fontconfig, libxcb, libxkbcommon) were intentionally not carried over per plan.
 
 ## Recent Changes (Feb 2025)
 

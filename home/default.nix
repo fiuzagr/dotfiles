@@ -18,7 +18,10 @@ let
       home.backupFileExtension = "backup";
     };
 
+  gui = profile != "linux-headless";
+
   cliModules = [
+    ./build-tools.nix
     ./local.nix
     ./shell.nix
     ./terminal-tools.nix
@@ -28,5 +31,8 @@ let
 in
 home-manager.lib.homeManagerConfiguration {
   pkgs = nixpkgs.legacyPackages.${system};
+  extraSpecialArgs = {
+    inherit gui;
+  };
   modules = [ commonModule ] ++ cliModules ++ guiModules;
 }
