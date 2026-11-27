@@ -78,6 +78,7 @@ Explored complete codebase structure:
 
 - **Phase 0 (Home Manager migration):** Removed the `docker`, `flatpak` and `alacritty` modules and updated all references (setup.sh, README, Brewfile, specs). Docker and Flatpak are out of project scope; Alacritty was unused.
 - **Phase 1 foundation:** Added `flake.nix` + `home/` skeleton (mkHome, three targets, `.#hm` app) and rewrote the setup.sh bootstrap: Determinate Nix install, `home-manager switch`, then the `LEGACY_MODULES` list.
+- **Phase 1 terminal-tools:** Migrated to `home/terminal-tools.nix` (starship/atuin/direnv/fzf/zoxide/carapace modules, nixpkgs packages, cat/cd shims); removed the legacy setup and env, kept `starship.toml` as the single source of truth.
 
 ## Recent Changes (Feb 2025)
 

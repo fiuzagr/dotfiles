@@ -274,7 +274,7 @@ skills/
 | ~/.zshrc | Zsh shell config | to_zshrc() |
 | ~/.gitconfig | Git user config | git/setup.sh |
 | ~/.config/nvim/lua | Neovim config | nvim/setup.sh (symlink) |
-| ~/.config/starship.toml | Starship prompt | terminal-tools/setup.sh (symlink) |
+| ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix (Home Manager) |
 | ~/.config/ghostty/config | Ghostty config | ghostty/setup.sh (symlink) |
 | ~/.config/opencode/config | OpenCode config | opencode/setup.sh (symlink) |
 | ~/.local/bin/ | Custom scripts | local/setup.sh (link_tree) |

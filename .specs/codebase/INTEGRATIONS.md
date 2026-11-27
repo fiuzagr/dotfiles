@@ -263,20 +263,9 @@ Skills support custom workflows and tools for development.
 
 **Purpose:** Cross-shell customizable prompt
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install starship
-create_symlink "$DOTFILES_PATH/terminal-tools/starship.toml" "$HOME/.config/starship.toml"
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(starship init "$DOTFILES_SHELL")"
-```
+**Configuration:** `programs.starship` reads `terminal-tools/starship.toml` as the single source of truth.
 
 ### Atuin Shell History
 
@@ -284,19 +273,9 @@ eval "$(starship init "$DOTFILES_SHELL")"
 
 **Purpose:** Sync and search shell history across machines
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install atuin
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(atuin init "$DOTFILES_SHELL")"
-```
+**Configuration:** `programs.atuin`
 
 **Features:**
 
@@ -310,20 +289,9 @@ eval "$(atuin init "$DOTFILES_SHELL")"
 
 **Purpose:** Unified shell completion system
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install carapace
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(carapace _carapace)"  # For bash
-eval "$(carapace _carapace zsh)"  # For zsh
-```
+**Configuration:** `programs.carapace` with `CARAPACE_BRIDGES` in `home.sessionVariables`.
 
 ### Direnv
 
@@ -331,19 +299,9 @@ eval "$(carapace _carapace zsh)"  # For zsh
 
 **Purpose:** Load environment variables from .envrc files
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install direnv
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(direnv hook "$DOTFILES_SHELL")"
-```
+**Configuration:** `programs.direnv` with `nix-direnv` integration.
 
 ### FZF (Fuzzy Finder)
 
@@ -351,20 +309,9 @@ eval "$(direnv hook "$DOTFILES_SHELL")"
 
 **Purpose:** Interactive fuzzy search utility
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install fzf
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(fzf --bash)"   # For bash
-eval "$(fzf --zsh)"    # For zsh
-```
+**Configuration:** `programs.fzf` with bash and zsh keybindings and completion.
 
 ### Zoxide (Smart cd)
 
@@ -372,33 +319,22 @@ eval "$(fzf --zsh)"    # For zsh
 
 **Purpose:** Fast directory navigation using frecency
 
-**Implementation:** `terminal-tools/setup.sh`
+**Implementation:** `home/terminal-tools.nix`
 
-**Setup:**
-
-```sh
-brew install zoxide
-create_symlink "$(which zoxide)" "$HOME/.local/bin/cd"
-```
-
-**Initialization:** `terminal-tools/env`
-
-```sh
-eval "$(zoxide init "$DOTFILES_SHELL")"
-```
+**Configuration:** `programs.zoxide`; the `cd` shim is managed by `home.file` in `home/terminal-tools.nix`.
 
 ### Additional Terminal Tools
 
 | Tool | Purpose | Installation |
 |------|---------|--------------|
-| **eza** | Modern ls replacement | brew install eza |
-| **bat** | Modern cat with syntax highlighting | brew install bat |
-| **fd** | Modern find replacement | brew install fd |
-| **ripgrep** | Modern grep (rg) | brew install ripgrep |
-| **tealdeer** | tldr man pages | brew install tealdeer |
-| **fastfetch** | System info | brew install fastfetch |
-| **yq** | YAML/JSON processor | brew install yq |
-| **bbrew** | Homebrew TUI | brew install Valkyrie00/homebrew-bbrew/bbrew |
+| **eza** | Modern ls replacement | `home.packages` in `home/terminal-tools.nix` |
+| **bat** | Modern cat with syntax highlighting | `home.packages` in `home/terminal-tools.nix` |
+| **fd** | Modern find replacement | `home.packages` in `home/terminal-tools.nix` |
+| **ripgrep** | Modern grep (rg) | `home.packages` in `home/terminal-tools.nix` |
+| **tealdeer** | tldr man pages | `home.packages` in `home/terminal-tools.nix` |
+| **fastfetch** | System info | `home.packages` in `home/terminal-tools.nix` |
+| **yq** | YAML/JSON processor | `home.packages` in `home/terminal-tools.nix` |
+| **bbrew** | Homebrew TUI | `home.packages` in `home/terminal-tools.nix` |
 
 ## Editor & IDE Integration
 

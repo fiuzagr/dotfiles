@@ -17,7 +17,7 @@ let
       home.backupFileExtension = "backup";
     };
 
-  cliModules = [ ];
+  cliModules = [ ./terminal-tools.nix ];
 
   guiModules = lib.optionals (profile != "linux-headless") [ ];
 in
