@@ -85,6 +85,9 @@ Explored complete codebase structure:
 - **Phase 1 git:** Migrated to `home/git.nix` (programs.git with includes for the store-managed gitconfig and the unmanaged `~/.config/git/personal`, excludesfile/templatedir via store paths, gh + gnupg packages). Git identity and GPG keygen/signing-key bootstrap moved to imperative functions in setup.sh; the identity and signing key now live in `~/.config/git/personal` instead of the HM-managed ~/.gitconfig.
 - **Phase 1 gpg:** Migrated to `home/gpg.nix` (gnupg package, declarative `~/.gnupg/gpg-agent.conf` with the legacy cache TTLs); keygen/signing-key bootstrap remains imperative in setup.sh.
 - **Phase 1 tmux:** Migrated to `home/tmux.nix` (tmux package, `~/.tmux.conf` from the store-managed `tmux/config/tmux.conf`).
+- **Phase 1 nvim:** Migrated to `home/nvim.nix` (neovim package, `xdg.configFile` for init.lua and lua from the store; `lazy-lock.json` stays runtime-managed in the real config directory).
+- **Decision change (user, Nov 2026):** nvm and jenv are absent from nixpkgs; instead of vendoring, version managers were dropped (re-opens plan decision 6). Node.js comes from nixpkgs directly; JAVA_HOME is fixed to the nix JDK home. Global npm packages under `~/.nvm` and `~/.jenv` state become unused.
+- **Phase 1 node:** Migrated to `home/node.nix` (nodejs 24 LTS, deno, bun from nixpkgs; no shell init, no first-run bootstrap).
 
 ## Recent Changes (Feb 2025)
 

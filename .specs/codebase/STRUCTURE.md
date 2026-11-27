@@ -273,7 +273,7 @@ skills/
 | ~/.bashrc | Bash shell config | to_bashrc() |
 | ~/.zshrc | Zsh shell config | to_zshrc() |
 | ~/.gitconfig | Git user config | home/git.nix (Home Manager) |
-| ~/.config/nvim/lua | Neovim config | nvim/setup.sh (symlink) |
+| ~/.config/nvim/lua | Neovim config | home/nvim.nix (Home Manager) |
 | ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix (Home Manager) |
 | ~/.config/ghostty/config | Ghostty config | ghostty/setup.sh (symlink) |
 | ~/.config/opencode/config | OpenCode config | opencode/setup.sh (symlink) |

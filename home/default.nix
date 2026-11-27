@@ -25,6 +25,8 @@ let
     ./git.nix
     ./gpg.nix
     ./local.nix
+    ./node.nix
+    ./nvim.nix
     ./shell.nix
     ./terminal-tools.nix
     ./tmux.nix

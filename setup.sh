@@ -29,9 +29,8 @@ exec 1>>"$LOG_FILE" 2>&1
 
 . "$DOTFILES_PATH/helpers.sh"
 
-LEGACY_MODULES="base homebrew fonts node"
+LEGACY_MODULES="base homebrew fonts"
 LEGACY_MODULES="$LEGACY_MODULES chrome-devtools rustup uv java ssh"
-LEGACY_MODULES="$LEGACY_MODULES nvim"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"
 GUI_MODULES="fonts ghostty devtoys"
 

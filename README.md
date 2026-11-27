@@ -112,7 +112,7 @@ sh test.sh
 
 | Language | Manager | Details |
 |----------|---------|---------|
-| **Node.js** | nvm | Installed via brew, node/setup.sh |
+| **Node.js** | nixpkgs (nodejs 24) | home/node.nix |
 | **Rust** | rustup | brew install rustup |
 | **Python** | uv | Fast Python package manager |
 | **Deno** | Native | brew install deno |

@@ -70,23 +70,19 @@ sudo apt install -y build-essential make gcc curl git wget ...
 
 **Alternative:** Deno (modern JavaScript runtime)
 
-**Implementation:** `node/setup.sh`
+**Implementation:** `home/node.nix`
 
 **Setup:**
 
-```sh
-brew install nvm         # Node Version Manager
-nvm install --lts        # Install latest LTS
-brew install deno        # Deno runtime
-brew install oven-sh/bun/bun  # Bun runtime
+```nix
+home.packages = [
+  pkgs.nodejs
+  pkgs.deno
+  pkgs.bun
+];
 ```
 
-**Configuration:** `node/env`
-
-```sh
-mkdir -p "$HOME/.nvm"
-export NVM_DIR="$HOME/.nvm"
-```
+**Note:** nvm was dropped (user decision, Nov 2026); Node.js comes from nixpkgs directly. Global npm packages installed under `~/.nvm` are no longer on PATH.
 
 **Usage for opencode:**
 
@@ -335,16 +331,17 @@ Skills support custom workflows and tools for development.
 
 **Purpose:** Modern Vim configuration framework
 
-**Implementation:** `nvim/setup.sh`
+**Implementation:** `home/nvim.nix`
 
 **Setup:**
 
-```sh
-brew install nvim
-create_symlink "$DOTFILES_PATH/nvim/lazyvim/lua" "$HOME/.config/nvim/lua"
+```nix
+home.packages = [ pkgs.neovim ];
+xdg.configFile."nvim/init.lua".source = ../nvim/lazyvim/init.lua;
+xdg.configFile."nvim/lua".source = ../nvim/lazyvim/lua;
 ```
 
-**Configuration:** `nvim/lazyvim/lua/` contains full LazyVim setup
+**Configuration:** `nvim/lazyvim/lua/` contains full LazyVim setup; `lazy-lock.json` stays runtime-managed in the real `~/.config/nvim/` directory
 
 ### Ghostty Terminal
 

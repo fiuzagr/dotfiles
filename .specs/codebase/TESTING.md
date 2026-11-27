@@ -166,10 +166,9 @@ rm -f "$TEST_ZSHRC"
 **Example test for node module:**
 
 ```sh
-# After running node/setup.sh
+# After applying the Home Manager configuration
 node --version || exit 1
 npm --version || exit 1
-command -v nvm >/dev/null || exit 1
 ```
 
 **Effort:** 4-6 hours for all 20+ modules
