@@ -275,7 +275,7 @@ skills/
 | ~/.gitconfig | Git user config | home/git.nix (Home Manager) |
 | ~/.config/nvim/lua | Neovim config | home/nvim.nix (Home Manager) |
 | ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix (Home Manager) |
-| ~/.config/ghostty/config | Ghostty config | ghostty/setup.sh (symlink) |
+| ~/.config/ghostty/config | Ghostty config | home/ghostty.nix (Home Manager) |
 | ~/.config/opencode/config | OpenCode config | opencode/setup.sh (symlink) |
 | ~/.local/bin/ | Custom scripts | local/setup.sh (link_tree) |
 | ~/.local/share/llm/history.log | LLM command history | llm/setup.sh |

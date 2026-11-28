@@ -38,6 +38,7 @@ let
 
   guiModules = lib.optionals (profile != "linux-headless") [
     ./fonts.nix
+    ./ghostty.nix
   ];
 in
 home-manager.lib.homeManagerConfiguration {

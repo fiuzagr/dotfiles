@@ -31,8 +31,7 @@ exec 1>>"$LOG_FILE" 2>&1
 
 LEGACY_MODULES="base homebrew"
 LEGACY_MODULES="$LEGACY_MODULES ssh"
-LEGACY_MODULES="$LEGACY_MODULES ghostty"
-GUI_MODULES="fonts ghostty devtoys"
+GUI_MODULES="devtoys"
 
 NIX_CONFIG="experimental-features = nix-command flakes"
 export NIX_CONFIG

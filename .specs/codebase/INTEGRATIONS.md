@@ -343,14 +343,16 @@ xdg.configFile."nvim/lua".source = ../nvim/lazyvim/lua;
 
 **Purpose:** Cross-platform GPU-accelerated terminal emulator (macOS + Linux)
 
-**Implementation:** `ghostty/setup.sh`
+**Implementation:** `home/ghostty.nix`
 
 **Setup:**
 
-```sh
-brew install --cask ghostty
-create_symlink "$DOTFILES_PATH/ghostty/config" "$HOME/.config/ghostty/config"
+```nix
+home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.ghostty ];
+xdg.configFile."ghostty/config".source = ../ghostty/config;
 ```
+
+**Note:** nixpkgs ghostty 1.4.0 is Linux-only; macOS keeps the brew cask (already in the Brewfile). The config file is HM-managed on both platforms.
 
 ## System Integration
 

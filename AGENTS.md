@@ -28,7 +28,7 @@ On headless systems (no X11/Wayland), GUI modules are automatically skipped:
 **System:** base, shell, local, fonts, homebrew
 **Development:** git, nvim, node, chrome-devtools, rustup, uv, build-tools
 **Terminal:** terminal-tools, tmux, ghostty
-**GUI (skipped on headless):** ghostty, devtoys
+**GUI (skipped on headless):** devtoys
 **Optional:** opencode, android, gpg, ssh, java
 **Migration:** modules move to `home/<module>.nix`; the `LEGACY_MODULES` list in setup.sh shrinks per commit
 
