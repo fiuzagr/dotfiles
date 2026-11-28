@@ -22,6 +22,7 @@ let
 
   cliModules = [
     ./build-tools.nix
+    ./chrome-devtools.nix
     ./git.nix
     ./gpg.nix
     ./java.nix
