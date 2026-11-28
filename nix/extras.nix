@@ -13,7 +13,6 @@
     pkgs.awscli2
     pkgs.bearer
     pkgs.binaryen
-    pkgs.cocoapods
     pkgs.crane
     pkgs.ffmpeg
     pkgs.go
@@ -37,5 +36,8 @@
     pkgs.wasm-pack
     pkgs.websocat
     pkgs.wireguard-tools
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+    pkgs.cocoapods
   ];
 }
