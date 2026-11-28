@@ -9,8 +9,12 @@
 
   home.packages = [
     pkgs.ast-grep
+    pkgs.ansible
     pkgs.awscli2
     pkgs.bearer
+    pkgs.binaryen
+    pkgs.cocoapods
+    pkgs.crane
     pkgs.ffmpeg
     pkgs.go
     pkgs.go-task
@@ -20,5 +24,18 @@
     pkgs.tfenv
     pkgs.tree-sitter
     pkgs.watchman
+    pkgs.grpcurl
+    pkgs.imagemagickBig
+    pkgs.lima
+    pkgs.lima-additional-guestagents
+    pkgs.mole
+    pkgs.opentofu
+    pkgs.rbenv
+    pkgs.rtk
+    pkgs.tailscale
+    pkgs.tofu-ls
+    pkgs.wasm-pack
+    pkgs.websocat
+    pkgs.wireguard-tools
   ];
 }
