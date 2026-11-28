@@ -1,5 +1,5 @@
 {
-  description = "fiuzagr dotfiles - Home Manager configuration";
+  description = "dotfiles - Home Manager configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
