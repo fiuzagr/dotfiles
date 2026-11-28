@@ -10,7 +10,6 @@
     pkgs.cmake
     pkgs.pkg-config
     pkgs.python3
-    pkgs.stow
     pkgs.unzip
     pkgs.wget
   ]

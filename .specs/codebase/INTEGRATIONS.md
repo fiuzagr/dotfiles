@@ -33,7 +33,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"   # sourced by nix/shell.nix initConte
 ```
 
 **Casks in Brewfile:** ghostty, devtoys, android-commandlinetools, personal apps
-(bitwarden, figma, slack, etc.)
+(bitwarden, figma, etc.)
 
 ### Android SDK (imperative)
 

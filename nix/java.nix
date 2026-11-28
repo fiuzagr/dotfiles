@@ -1,14 +1,20 @@
 {
+  lib,
   pkgs,
   ...
 }:
 
+let
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in
 {
-  home.packages = [
+  home.packages = lib.optionals isLinux [
     pkgs.jdk17
   ];
 
-  home.sessionVariables.JAVA_HOME = "${pkgs.jdk17.home}";
+  home.sessionVariables = lib.optionalAttrs isLinux {
+    JAVA_HOME = "${pkgs.jdk17.home}";
+  };
 
-  home.sessionPath = [ "${pkgs.jdk17.home}/bin" ];
+  home.sessionPath = lib.optionals isLinux [ "${pkgs.jdk17.home}/bin" ];
 }

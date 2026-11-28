@@ -5,7 +5,6 @@
 
 {
   home.packages = [
-    pkgs.bbrew
     pkgs.bat
     pkgs.eza
     pkgs.fastfetch

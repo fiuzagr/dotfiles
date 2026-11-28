@@ -101,9 +101,9 @@ All declarative configuration lives in `nix/*.nix`, imported by `nix/default.nix
 | Module                | Provides                                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `shell.nix`           | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch                    |
-| `terminal-tools.nix`  | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch/bbrew, cat/cd shims |
+| `terminal-tools.nix`  | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch, cat/cd shims       |
 | `local.nix`           | `bin/` scripts (personal, MCP wrappers, `hopencode`) mapped into `~/.local/bin`                                          |
-| `build-tools.nix`     | cmake, pkg-config, python3, stow, unzip, wget (+ xsel/xclip on Linux GUI)                                                 |
+| `build-tools.nix`     | cmake, pkg-config, python3, unzip, wget (+ xsel/xclip on Linux GUI)                                                       |
 | `git.nix`             | git with included config, gh, gnupg                                                                                       |
 | `gpg.nix`             | gnupg, `~/.gnupg/gpg-agent.conf`                                                                                          |
 | `tmux.nix`            | tmux + `~/.tmux.conf`                                                                                                     |
@@ -111,7 +111,7 @@ All declarative configuration lives in `nix/*.nix`, imported by `nix/default.nix
 | `node.nix`            | nodejs LTS, deno, bun                                                                                                     |
 | `rustup.nix`          | rustup                                                                                                                    |
 | `uv.nix`              | uv + dynamic completions                                                                                                  |
-| `java.nix`            | JDK 17 (Zulu on macOS), `JAVA_HOME`                                                                                       |
+| `java.nix`            | JDK 17 (Zulu, Linux only; macOS uses the temurin@17 cask)                                                                  |
 | `opencode.nix`        | opencode + config/skills                                                                                                  |
 | `chrome-devtools.nix` | chromium (Linux), `google-chrome` shim (macOS)                                                                            |
 | `fonts.nix`           | nerd-fonts (Linux)                                                                                                        |

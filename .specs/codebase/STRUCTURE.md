@@ -33,7 +33,7 @@ dotfiles/
 │   ├── node.nix                       # nodejs, deno, bun
 │   ├── rustup.nix                     # rustup
 │   ├── uv.nix                         # uv + completions
-│   ├── java.nix                       # JDK 17 + JAVA_HOME
+│   ├── java.nix                       # JDK 17 (Linux) + JAVA_HOME
 │   ├── opencode.nix                   # opencode + config/skills
 │   ├── chrome-devtools.nix            # chromium (Linux) + google-chrome shim
 │   ├── fonts.nix                      # nerd-fonts (Linux)

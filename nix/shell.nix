@@ -33,6 +33,12 @@ let
       export ANDROID_USER_HOME ANDROID_HOME PATH
     fi
 
+    # JAVA_HOME from the macOS JVM registry (temurin cask; the nix JDK
+    # is Linux-only and never registers with java_home)
+    if [ -x /usr/libexec/java_home ]; then
+      JAVA_HOME="$(/usr/libexec/java_home 2>/dev/null)" && export JAVA_HOME
+    fi
+
     # Escape hatch for user-managed environment additions
     [ -s "$HOME/.envrc" ] && . "$HOME/.envrc"
 

@@ -25,7 +25,7 @@
 - **Editor:** Neovim (with LazyVim)
 - **Version Control:** Git + GitHub CLI (gh)
 - **Fuzzy Finder:** fzf
-- **Build Tools:** cmake, pkg-config, python3, stow
+- **Build Tools:** cmake, pkg-config, python3
 
 ## Language Runtimes
 
@@ -33,7 +33,7 @@
 - **JavaScript:** Deno, Bun
 - **Python:** uv
 - **Rust:** rustup (toolchain state in `~/.rustup`)
-- **Java:** JDK 17 (Zulu on macOS), fixed `JAVA_HOME` (jenv dropped Nov 2026)
+- **Java:** JDK 17 — Zulu via nix on Linux (`JAVA_HOME` set by `nix/java.nix`); temurin@17 cask on macOS with `JAVA_HOME` resolved from `/usr/libexec/java_home` (jenv dropped Nov 2026)
 
 ## Terminal Tools (CLI Replacements)
 
