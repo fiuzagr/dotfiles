@@ -11,6 +11,7 @@
     pkgs.fd
     pkgs.ripgrep
     pkgs.tealdeer
+    pkgs.jq
     pkgs.yq
   ];
 
