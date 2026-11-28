@@ -46,6 +46,14 @@ let
       PATH="$HOME/.nix-profile/bin:$PATH"
       export PATH
     fi
+
+    if [ -n "$ZSH_VERSION" ]; then
+      zle -N fzf-history-widget 2>/dev/null &&
+        bindkey '^[r' fzf-history-widget
+    fi
+    if [ -n "$BASH_VERSION" ]; then
+      bind -m emacs-standard '"\er": "\C-e \C-u\C-y\ey\C-u`__fzf_history__`\e\C-e\C-\e("' 2>/dev/null
+    fi
   '';
 in
 {
