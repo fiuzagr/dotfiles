@@ -1,6 +1,6 @@
 # AGENTS.md - Agent Guide for Dotfiles
 
-Cross-platform shell-based dotfiles for macOS & Linux. POSIX sh only. Idempotent scripts.
+Nix Home Manager dotfiles for macOS (Apple Silicon) & Linux. POSIX sh for scripts.
 
 ---
 
@@ -9,40 +9,38 @@ Cross-platform shell-based dotfiles for macOS & Linux. POSIX sh only. Idempotent
 ### Commands
 
 ```bash
-sh setup.sh                     # Full setup (Nix bootstrap + HM switch + legacy)
-sh setup.sh <module1> <module2> # Selective legacy module setup
-sh test.sh                      # Run tests
-nix run .#hm -- switch --flake .#fiuzagr-darwin  # Apply HM config directly
-nix flake check                 # Evaluate all HM targets
+sh setup.sh                       # Full setup (Nix bootstrap + HM switch + imperative)
+sh setup.sh update                # git pull + nix flake update + switch
+nix run .#hm -- switch --flake .#fiuzagr-darwin        # Apply HM config directly
+nix run .#hm -- switch --flake .#fiuzagr-linux-headless # Headless Linux target
+nix flake check                   # Evaluate all HM targets
+sh test.sh                        # Run tests
 ```
 
-### Two-Phase Setup (Headless Servers)
+### Migration
 
-On headless systems (no X11/Wayland), GUI modules are automatically skipped:
-
-- **Phase 1:** `sh setup.sh` — installs all CLI/TUI modules
-- **Phase 2:** After adding a desktop, `sh setup.sh fonts ghostty` — installs GUI modules
-
-### Modules
-
-**System:** base, shell, local, fonts, homebrew
-**Development:** git, nvim, node, chrome-devtools, rustup, uv, build-tools
-**Terminal:** terminal-tools, tmux, ghostty
-**GUI (skipped on headless):** devtoys
-**Optional:** opencode, android, gpg, ssh, java
-**Migration:** modules move to `home/<module>.nix`; the `LEGACY_MODULES` list in setup.sh shrinks per commit
+All declarative configuration lives in `home/*.nix`, imported by
+`home/default.nix` (`mkHome`: system + profile → homeConfiguration).
+Stateful/interactive steps are imperative bootstrap functions in `setup.sh`.
 
 ---
 
 ## Critical Rules
 
-**POSIX Compliance:**
+**POSIX Compliance (setup.sh, helpers.sh, test.sh):**
 
 - `#!/usr/bin/env sh` only
 - No bash/zsh features
 - `[ ... ]` for conditionals (never `[[ ... ]]`)
 - `$()` for command substitution (never backticks)
 - No arrays or substring expansion
+
+**Nix:**
+
+- One module per domain in `home/`; import it from `home/default.nix`
+- GUI-gated modules go into `guiModules` (skipped on `linux-headless`)
+- Reference repo config files from the store (`../<dir>/file`), never copy them
+- Run `nix fmt` (nixfmt) and `nix flake check` before committing
 
 **Error Handling:**
 
@@ -64,11 +62,6 @@ On headless systems (no X11/Wayland), GUI modules are automatically skipped:
 - Quote all variables: `"$var"`
 - Final newline required
 
-**Documentation:**
-
-- Document functions above definition
-- Comment _why_, not _what_
-
 ---
 
 ## Specs Directory
@@ -81,7 +74,7 @@ Load these files as needed:
 | `.specs/project/STATE.md`         | Progress, known issues, blockers       |
 | `.specs/project/ROADMAP.md`       | Planned features, milestones           |
 | `.specs/codebase/STACK.md`        | Tools, languages, versions             |
-| `.specs/codebase/ARCHITECTURE.md` | Module patterns, dependencies, helpers |
+| `.specs/codebase/ARCHITECTURE.md` | HM module patterns, bootstrap flow     |
 | `.specs/codebase/CONVENTIONS.md`  | Code style, POSIX rules, patterns      |
 | `.specs/codebase/STRUCTURE.md`    | Directory tree, file locations         |
 | `.specs/codebase/INTEGRATIONS.md` | External APIs, auth, configuration     |
@@ -91,23 +84,15 @@ Load these files as needed:
 
 ## File Locations
 
-| File                      | Purpose          |
-| ------------------------- | ---------------- |
-| `~/.dotfilesrc`           | Main env exports |
-| `~/.bashrc`               | Bash config      |
-| `~/.zshrc`                | Zsh config       |
-| `~/.gitconfig`            | Git config       |
-| `~/.config/nvim/lua`      | Neovim config    |
-| `~/.config/starship.toml` | Prompt config    |
-| `~/.local/bin/`           | Custom scripts   |
-| `~/.dotfiles/setup.log`   | Setup output     |
+| File                            | Purpose                     |
+| ------------------------------- | --------------------------- |
+| `~/.config/home-manager/`       | HM-managed files (store)    |
+| `~/.config/git/personal`        | Git identity (unmanaged)    |
+| `~/.config/nvim/`               | Neovim config (real dir)    |
+| `~/.config/starship.toml`       | Prompt config (store)       |
+| `~/.local/bin/`                 | Scripts (store-managed)     |
+| `~/.dotfiles/setup.log`         | Setup output                |
 
 ---
 
-## Module Dependencies
-
-Critical order: `base → shell → local → fonts → homebrew → [others]`
-
----
-
-Last Updated: 2026-06-08
+Last Updated: 2026-11-28

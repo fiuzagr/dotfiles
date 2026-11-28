@@ -1,104 +1,67 @@
 # Tech Stack
 
-**Analyzed:** 2025-01-28
+**Updated:** 2026-11-28
 
 ## Core
 
-- **Language:** POSIX Shell (sh)
-- **Shell Support:** bash, zsh (both compatible)
-- **Configuration Management:** Nix Home Manager (flake, nixos-unstable)
-- **Package Manager (Primary):** nixpkgs via Home Manager
-- **Package Manager (Secondary):** Homebrew (macOS casks during migration)
-- **Package Manager (Legacy):** apt (Debian/Ubuntu, remaining modules)
+- **Configuration Management:** Nix Home Manager (flake, nixos-unstable pin)
+- **Package Manager:** nixpkgs via `home.packages` (single entry point)
+- **Package Manager (macOS only):** Homebrew for casks nix cannot provide (Brewfile)
+- **Scripting:** POSIX Shell (sh) for setup.sh, helpers.sh, test.sh
 
 ## Shell Configuration
 
+- **Shells:** bash + zsh (HM-managed rc files)
 - **Terminal Multiplexer:** tmux
-- **Terminal Emulator:** Ghostty
+- **Terminal Emulator:** Ghostty (brew cask on macOS, nixpkgs on Linux)
 - **Prompt:** Starship
 - **Shell History:** Atuin
 - **Shell Completion:** Carapace
 - **Directory Jumping:** zoxide
-- **Environment Loader:** direnv
+- **Environment Loader:** direnv (+ nix-direnv)
 
 ## Development Tools
 
 - **Editor:** Neovim (with LazyVim)
 - **Version Control:** Git + GitHub CLI (gh)
-- **Code Completion:** Carapace
 - **Fuzzy Finder:** fzf
+- **Build Tools:** cmake, pkg-config, python3, stow
 
-## Programming Language Runtimes
+## Language Runtimes
 
-- **Node.js:** nvm (Node Version Manager)
-- **JavaScript Runtime:** Deno
-- **JavaScript Runtime:** Bun
-- **Python:** uv (Python package manager)
-- **Rust:** rustup (Rust toolchain)
+- **Node.js:** nodejs 24 LTS (nixpkgs; nvm dropped Nov 2026)
+- **JavaScript:** Deno, Bun
+- **Python:** uv
+- **Rust:** rustup (toolchain state in `~/.rustup`)
+- **Java:** JDK 17 (Zulu on macOS), fixed `JAVA_HOME` (jenv dropped Nov 2026)
 
 ## Terminal Tools (CLI Replacements)
 
 | Traditional | Modern Replacement | Tool |
 |-------------|-------------------|------|
-| `ls` | `eza` | Symlinked to ~/.local/bin/ls |
-| `cat` | `bat` | Symlinked to ~/.local/bin/cat |
-| `find` | `fd` | Native |
-| `grep` | `ripgrep (rg)` | Native |
-| `cd` | `zoxide (z)` | Symlinked to ~/.local/bin/cd |
-| `tldr` | `tealdeer` | Native |
-| `uname/sysinfo` | `fastfetch` | Native |
+| `cat` | `bat` (shim in ~/.local/bin) | terminal-tools |
+| `find` | `fd` | terminal-tools |
+| `grep` | `ripgrep (rg)` | terminal-tools |
+| `cd` | `zoxide` (shim in ~/.local/bin) | terminal-tools |
+| `tldr` | `tealdeer` | terminal-tools |
+| `uname/sysinfo` | `fastfetch` | terminal-tools |
 
-## API & Development
+## AI & Development
 
-- **OpenCode AI Integration:** opencode CLI
+- **OpenCode AI Integration:** opencode (nixpkgs) + MCP wrappers (chrome-devtools)
 - **Package/Skills Manager:** bun, npx
-
-## External Services
-
-- **Code Metrics:** GitHub (for version control)
-- **Shell Recording:** Atuin (self-hosted option)
-- **Git Templates:** Custom hooks in git_template/
-
-## Development Platform (Optional Modules)
-
-- **Android Development:** Android SDK, emulator
-- **GUI Tools:** DevToys
-- **Markup Language:** YAML/JSON/XML processing (yq)
 
 ## Testing & Quality
 
 | Type | Status | Details |
 |------|--------|---------|
-| Unit Testing | Basic | Manual test.sh script |
-| Integration Testing | Planned | Need proper framework |
+| Unit Testing | Basic | test.sh for helpers + llm script |
+| Flake Evaluation | Yes | `nix flake check` (3 targets + nixfmt) |
+| Integration Testing | Manual | real-machine `sh setup.sh` |
 | E2E Testing | Not implemented | - |
-| Coverage | None | No coverage tooling |
 
-## Build System
+## System Dependencies
 
-- **Task Runner:** None (direct sh scripts)
-- **Make:** Standard make (used in some builds)
-- **Build Tools:** cmake, pkg-config
-
-## Continuous Integration
-
-- **Status:** Not configured
-- **Planned:** GitHub Actions workflow for setup validation
-
-## System Dependencies (Base)
-
-### macOS
-
-- **Build Tools:** Xcode Command Line Tools
-- **Package Manager:** Homebrew (installed automatically)
-
-### Linux (Debian-based)
-
-- **Build Tools:** build-essential, make, gcc, cmake, pkg-config
-- **Libraries:** libfreetype6-dev, libfontconfig1-dev, libxcb-xfixes0-dev, libxkbcommon-dev
-- **Utilities:** perl, file, git, unzip, wget, xsel, xclip, python3, stow
-
-## Architecture-Specific Notes
-
-- **macOS:** Auto-detects Apple Silicon (/opt/homebrew) vs Intel (/usr/local)
-- **Linux:** Assumes Debian/Ubuntu; uses apt for native packages, linuxbrew for cross-platform tools
+- **macOS:** Xcode Command Line Tools (imperative bootstrap), Homebrew (casks)
+- **Linux:** Nix only; the Determinate installer is self-contained
+- **Android SDK:** imperative (`sdkmanager` downloads; brew cmdline-tools base)

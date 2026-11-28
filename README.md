@@ -1,405 +1,180 @@
 # ~/.dotfiles
 
-Dotfiles repository for streamlined development environment setup on Debian-based Linux and macOS systems.
+Dotfiles managed with [Nix Home Manager](https://nix-community.github.io/home-manager/) for macOS (Apple Silicon) and Linux.
 
 <!--toc:start-->
 
 - [~/.dotfiles](#dotfiles)
   - [Vision](#vision)
   - [Quick Start](#quick-start)
+  - [What Setup Does](#what-setup-does)
+  - [Updating](#updating)
+  - [Rollback](#rollback)
   - [Tech Stack](#tech-stack)
-  - [Installation](#installation)
-  - [Modules](#modules)
-  - [Architecture](#architecture)
-  - [Integrations](#integrations)
+  - [Managed Configuration](#managed-configuration)
+  - [Imperative Bootstrap](#imperative-bootstrap)
+  - [Prerequisites](#prerequisites)
+  - [Testing](#testing)
+  - [Repository Layout](#repository-layout)
 
 <!--toc:end-->
 
 ## Vision
 
-This repository provides a **cross-platform dotfiles system** that reduces new machine setup from hours to minutes. Designed for developers who work across macOS and Linux environments and want consistent, reproducible configurations.
+This repository provides a **reproducible development environment** that reduces new machine setup from hours to minutes. Packages and configuration are declarative (Nix), atomic and rollback-able (Home Manager generations); only truly stateful or interactive steps remain imperative.
 
-**For:** Developers who want to reduce setup time while maintaining a modular, extensible framework
-
-**Solves:** The tedious and error-prone process of manually configuring development environments on new machines
-
-**Key Features:**
-- ✅ Idempotent setup (safe to run multiple times)
-- ✅ Cross-platform (macOS & Debian-based Linux)
-- ✅ Shell-agnostic (bash & zsh compatible)
-- ✅ Modular design (install only what you need)
-- ✅ POSIX-compliant shell scripts (no bashisms)
-- ✅ 20+ modules for development, tools, and system setup
-
-> **NOTE:** Supports `bash` and `zsh` shells on macOS and Debian-based Linux (Ubuntu, Debian, etc.)
+**For:** Developers who want the same environment on macOS and Linux with one command.
 
 ---
 
 ## Quick Start
 
-### 1. Clone this repository
-
 ```shell
 git clone https://github.com/fiuzagr/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
-```
-
-### 2. Run setup.sh script
-
-```shell
 sh setup.sh
+exec $SHELL
 ```
 
-**Full Setup** - Installs Nix (if missing), applies the Home Manager configuration and runs remaining legacy modules (auto-skips GUI modules on headless systems):
+That is the only command. On a fresh machine it installs Nix (Determinate Systems installer), applies the Home Manager configuration and runs the imperative bootstrap.
+
+---
+
+## What Setup Does
+
+`sh setup.sh` (no arguments) runs, in order:
+
+1. **Nix bootstrap** — uses an existing Nix install or installs it via the
+   [Determinate Systems installer](https://zero-to-nix.com) (macOS + any Linux distro, flakes enabled).
+2. **Target detection** — `get_os` + `has_gui` + `uname -m` pick the flake target:
+   `fiuzagr-darwin`, `fiuzagr-linux-headless` or `fiuzagr-linux-desktop`.
+3. **Home Manager switch** — `nix run .#hm -- switch --flake .#<target>` installs
+   all packages and deploys all managed configuration atomically.
+4. **Imperative bootstrap** — stateful/interactive steps only (see below).
+
+---
+
+## Updating
+
 ```shell
-sh setup.sh
+dotfiles update
 ```
 
-**Selective Setup** - Install specific modules after full setup:
+or `sh setup.sh update`: git pull (`--ff-only`) → `nix flake update` → `home-manager switch` → optional full re-run.
+
+Configuration edits require `sh setup.sh` (or a direct switch) to take effect —
+that is the trade-off for atomic generations.
+
+---
+
+## Rollback
+
 ```shell
-sh setup.sh node nvim
+home-manager generations        # list generations
+home-manager switch --rollback  # or activate a previous generation
 ```
 
-**Two-Phase Setup (Headless Servers):**
-
-On headless systems (no X11/Wayland), GUI modules are automatically skipped:
-
-- **Phase 1:** `sh setup.sh` — installs all CLI/TUI modules
-- **Phase 2:** After adding a desktop, `sh setup.sh fonts ghostty` — installs GUI modules
-
-**Test your setup:**
-```shell
-sh test.sh
-```
-
-> **TIP:** This is an idempotent tool. You can run it multiple times without any issues.
-
-> **WARNING:** If you cancel the setup script mid-execution, it will not revert changes and may affect your previous dotfiles configuration. Simply run `sh setup.sh` again to ensure all configurations are applied correctly.
+Every switch is atomic: a failed switch leaves the previous generation active.
+Files replaced during activation are preserved with a `.backup` extension.
 
 ---
 
 ## Tech Stack
 
-### Core Technologies
-
 | Component | Technology | Details |
 |-----------|-----------|---------|
-| **Language** | POSIX Shell (sh) | No bash/zsh-specific features |
-| **Shell Support** | bash, zsh | Both fully compatible |
-| **Primary PM** | Nix (Home Manager) | Declarative packages, atomic generations |
-| **Secondary PM** | Homebrew / apt | macOS casks (migration) / remaining Linux modules |
-
-### Terminal & Prompt
-
-| Tool | Purpose | Installation |
-|------|---------|--------------|
-| **Starship** | Cross-shell customizable prompt | brew install starship |
-| **Atuin** | Shell history sync & search | brew install atuin |
-| **Carapace** | Unified shell completion | brew install carapace |
-| **Ghostty** | GPU-accelerated terminal | brew install --cask ghostty |
-| **Tmux** | Terminal multiplexer | brew install tmux |
-
-### Development Tools
-
-| Tool | Purpose | Installation |
-|------|---------|--------------|
-| **Git + GitHub CLI** | Version control & GitHub integration | brew install git gh |
-| **Neovim** | Modern Vim editor with LazyVim | brew install nvim |
-| **FZF** | Fuzzy finder utility | brew install fzf |
-| **Ripgrep** | Fast grep replacement | brew install ripgrep |
-
-### Language Runtimes
-
-| Language | Manager | Details |
-|----------|---------|---------|
-| **Node.js** | nixpkgs (nodejs 24) | home/node.nix |
-| **Rust** | rustup | brew install rustup |
-| **Python** | uv | Fast Python package manager |
-| **Deno** | Native | brew install deno |
-| **Bun** | Native | Faster npm alternative |
-
-### CLI Replacements
-
-Modern replacements for traditional Unix tools:
-
-| Traditional | Modern | Tool | Installed By |
-|-------------|--------|------|--------------|
-| `ls` | `eza` | Modern ls replacement | terminal-tools |
-| `cat` | `bat` | cat with syntax highlighting | terminal-tools |
-| `find` | `fd` | Modern find replacement | terminal-tools |
-| `grep` | `ripgrep` | Fast grep (rg) | terminal-tools |
-| `cd` | `zoxide` | Smart directory navigation | terminal-tools |
-| `tldr` | `tealdeer` | Quick man pages | terminal-tools |
-
-### Optional Modules
-
-| Module | Purpose |
-|--------|---------|
-| **OpenCode** | AI agent integration & skills |
-| **DevToys** | Developer utility tools |
-| **Android SDK** | Android development |
-| **GPG** | Encryption & signing |
-| **SSH** | Remote access & keys |
+| **Configuration** | Nix Home Manager | flake, `nixpkgs` nixos-unstable pin |
+| **Packages** | nixpkgs | single entry point via `home.packages` |
+| **Language (scripts)** | POSIX Shell (sh) | no bash/zsh-specific features |
+| **Homebrew** | macOS only | casks nix cannot provide (see Brewfile) |
 
 ---
 
-## Installation
+## Managed Configuration
 
-### Prerequisites
+All declarative configuration lives in `home/*.nix`, imported by `home/default.nix`:
 
-Before running setup.sh, ensure you have:
+| Module | Provides |
+|--------|----------|
+| `shell.nix` | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch |
+| `terminal-tools.nix` | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch/bbrew, cat/cd shims |
+| `local.nix` | `local/bin` scripts mapped into `~/.local/bin` |
+| `build-tools.nix` | cmake, pkg-config, python3, stow, unzip, wget (+ xsel/xclip on Linux GUI) |
+| `git.nix` | git with included config, gh, gnupg |
+| `gpg.nix` | gnupg, `~/.gnupg/gpg-agent.conf` |
+| `tmux.nix` | tmux + `~/.tmux.conf` |
+| `nvim.nix` | neovim + LazyVim config |
+| `node.nix` | nodejs LTS, deno, bun |
+| `rustup.nix` | rustup |
+| `uv.nix` | uv + dynamic completions |
+| `java.nix` | JDK 17 (Zulu on macOS), `JAVA_HOME` |
+| `opencode.nix` | opencode + config/skills |
+| `chrome-devtools.nix` | chromium (Linux), MCP wrappers, `google-chrome` shim (macOS) |
+| `fonts.nix` | nerd-fonts (Linux) |
+| `ghostty.nix` | ghostty (Linux) + config (both platforms) |
 
-**macOS:**
-- Internet connection
-- Administrator access (for sudo commands)
-- Xcode Command Line Tools will be installed automatically
-- Nix will be installed automatically via the Determinate Systems installer
-
-**Linux (Debian-based):**
-- Internet connection
-- `sudo` access
-- `curl` or `wget` installed
-- Supported distributions: Ubuntu, Debian, Linux Mint, etc.
-
-### Installation Steps
-
-```shell
-# 1. Clone the repository
-git clone https://github.com/fiuzagr/dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-
-# 2. Run full setup (installs Nix if needed, applies Home Manager,
-#    runs remaining legacy modules)
-sh setup.sh
-
-# 3. Start a new shell session (to load configurations)
-exec $SHELL
-```
-
-### Updating Setup
-
-After initial setup, you can:
-
-**Update dotfiles** (pull latest changes and optionally re-run setup):
-```shell
-dotfiles update
-```
-
-This fetches and pulls the latest changes from the remote repository
-(`--ff-only` — aborts if the branch has diverged). After pulling, it
-prompts whether to re-run the full setup to apply any changes.
-
-**Re-run full setup** (idempotent - safe to run multiple times):
-```shell
-dotfiles
-```
-
-**Install specific modules only**:
-```shell
-sh ~/.dotfiles/setup.sh node nvim
-```
+Source files referenced by the store (`starship.toml`, `tmux.conf`, LazyVim tree, git configs, `local/bin`, `opencode/config`) stay in the repository as the single source of truth.
 
 ---
 
-## Modules
+## Imperative Bootstrap
 
-All modules are located in `~/.dotfiles/[module-name]/` with a `setup.sh` script.
+Stateful/interactive steps run from `setup.sh` after the switch:
 
-### System Setup (Foundation)
+- **Xcode Command Line Tools** (macOS, waits for install)
+- **Homebrew** (macOS, for casks in `Brewfile`: ghostty, devtoys, android-commandlinetools, personal apps)
+- **Android SDK** (macOS: brew cmdline-tools + `sdkmanager` installs — platform-tools, android-36, build-tools, NDK, emulator)
+- **Git identity** → `~/.config/git/personal` (unmanaged file included by the HM git config)
+- **GPG key** (Ed25519, only if missing) + signing key
+- **Rust stable** toolchain (first run)
+- **Nerd Fonts** (macOS: wget-zip into `~/Library/Fonts`, first run — nix fonts do not surface in CoreText)
+- **SSH key** (RSA 4096, only if missing)
 
-| Module | Purpose | Install Command |
-|--------|---------|-----------------|
-| **base** | System dependencies, build tools, Xcode CLT | `sh setup.sh base` |
-| **homebrew** | Package manager installation | `sh setup.sh homebrew` |
-| **shell** | Shell environment (bash/zsh) | `sh setup.sh shell` |
-| **local** | Local bin directory & custom scripts | `sh setup.sh local` |
-| **fonts** | System font installation | `sh setup.sh fonts` |
-
-### Development Tools
-
-| Module | Purpose | Install Command |
-|--------|---------|-----------------|
-| **git** | Git config, aliases, hooks, GitHub CLI | `sh setup.sh git` |
-| **nvim** | Neovim + LazyVim configuration | `sh setup.sh nvim` |
-| **node** | Node.js, npm, nvm setup | `sh setup.sh node` |
-| **rustup** | Rust toolchain | `sh setup.sh rustup` |
-| **uv** | Python package manager | `sh setup.sh uv` |
-
-### Terminal & Tools
-
-| Module | Purpose | Install Command |
-|--------|---------|-----------------|
-| **terminal-tools** | Starship, Atuin, Carapace, fzf, ripgrep, bat, eza, etc. | `sh setup.sh terminal-tools` |
-| **tmux** | Tmux configuration | `sh setup.sh tmux` |
-| **ghostty** | Ghostty terminal config | `sh setup.sh ghostty` |
-
-### GUI Modules (skipped on headless)
-
-| Module | Purpose | Install Command |
-|--------|---------|-----------------|
-| **fonts** | Nerd Fonts (FiraCode, JetBrainsMono) | `sh setup.sh fonts` |
-| **ghostty** | Ghostty terminal config | `sh setup.sh ghostty` |
-| **devtoys** | Developer utility tools | `sh setup.sh devtoys` |
-
-### Optional/Specialized
-
-| Module | Purpose | Install Command |
-|--------|---------|-----------------|
-| **opencode** | OpenCode AI agent + skills | `sh setup.sh opencode` |
-| **android** | Android SDK & tools (emulator skipped on headless) | `sh setup.sh android` |
-| **gpg** | GPG/PGP encryption | `sh setup.sh gpg` |
-| **ssh** | SSH configuration | `sh setup.sh ssh` |
-
-### Module Execution Order
-
-Modules run in dependency order during full setup. Order matters because:
-
-```
-base → shell → local → fonts → homebrew → node → rustup → 
-uv → ssh → gpg → git → terminal-tools → tmux → nvim → ghostty → 
-android → devtoys → opencode
-```
-
-- `base` installs system dependencies
-- `homebrew` provides package manager for all others
-- `shell` initializes shell config before env setup
-- `node` required by `opencode`
-- Others mostly independent but order ensures stability
+`OPENROUTER_API_KEY` (used by `local/bin/llm`) stays a manually-set environment variable and never enters the flake.
 
 ---
 
-## Architecture
+## Prerequisites
 
-### High-Level Design
+**macOS:** internet connection, administrator access (sudo).
+Xcode CLT, Nix and Homebrew are installed automatically.
 
-The dotfiles system uses a **modular orchestration pattern**:
-
-```
-setup.sh (main entry point)
-  ├─ Loads helpers.sh (utility functions)
-  ├─ Detects OS (macOS/Linux), Shell (bash/zsh), and GUI (headless/graphical)
-  ├─ For each module in dependency order:
-  │   ├─ Skips GUI modules if headless (no X11/Wayland)
-  │   └─ Executes [module]/setup.sh
-  │       ├─ Install packages (via brew/apt)
-  │       ├─ Create symlinks for configs
-  │       └─ Register module/env in ~/.dotfilesrc
-  └─ All environment variables loaded at shell startup
-```
-
-### Idempotency
-
-All scripts are **idempotent** - safe to run multiple times:
-
-- Symlink creation checks if already exists
-- Configuration appends check for duplicates
-- Package installation checks if already installed
-- No destructive operations without backups
-
-### Environment Loading
-
-```
-User starts shell
-  └─ ~/.bashrc or ~/.zshrc loaded
-      └─ Sources ~/.dotfilesrc
-          └─ Sources all module/env files
-              └─ Starship, Atuin, Carapace, etc. initialized
-                  └─ Shell ready with full configuration
-```
-
-### Error Handling
-
-- Modules run in subshells with `set -e` (fail on any error)
-- Module failure exits immediately with error message
-- All output logged to `~/.dotfiles/setup.log`
-- Can safely re-run setup to fix issues
-
----
-
-## Integrations
-
-This dotfiles system integrates with multiple external services and tools:
-
-### Package Managers
-
-- **Homebrew** (https://brew.sh) - Primary package manager for macOS and Linux
-- **apt** - Debian/Ubuntu native packages
-- **npm/Bun/Deno** - JavaScript package managers (via node module)
-- **Cargo** - Rust packages (via rustup module)
-- **uv** - Python packages (via uv module)
-
-### Development Services
-
-- **GitHub CLI** (gh) - GitHub integration from terminal
-- **Android SDK** - Android development tools
-
-### Terminal & Prompt Tools
-
-- **Starship** (https://starship.rs) - Customizable prompt
-- **Atuin** (https://atuin.sh) - Shell history sync
-- **Carapace** - Unified shell completion
-- **FZF** - Fuzzy finder
-- **Zoxide** - Smart directory navigation
-- **Direnv** - Environment variable loading
-
-### AI & Development
-
-- **OpenCode** (https://opencode.ai) - AI agent for development
-- **Agent Skills** - Custom skills for automation and development
-
-### Editor & IDE
-
-- **Neovim** - Modern Vim with LazyVim distribution
-
-### Configuration Management
-
-See `.specs/codebase/INTEGRATIONS.md` for detailed information about:
-- Authentication methods
-- Configuration locations
-- Integration patterns
-- External API usage
-
----
-
-## Additional Resources
-
-For detailed information, see the `.specs/` documentation:
-
-- **Project Vision & Scope** → `.specs/project/PROJECT.md`
-- **Roadmap** → `.specs/project/ROADMAP.md`
-- **Tech Stack Details** → `.specs/codebase/STACK.md`
-- **Architecture & Patterns** → `.specs/codebase/ARCHITECTURE.md`
-- **Code Conventions** → `.specs/codebase/CONVENTIONS.md`
-- **Directory Structure** → `.specs/codebase/STRUCTURE.md`
-- **Testing** → `.specs/codebase/TESTING.md`
-- **Integrations** → `.specs/codebase/INTEGRATIONS.md`
+**Linux:** internet connection, `sudo` access, `curl` or `wget`.
+Nix is installed automatically; GUI modules are skipped automatically on
+headless systems via the `linux-headless` target.
 
 ---
 
 ## Testing
 
-Validate your setup with the test script:
-
 ```shell
-sh test.sh
+sh test.sh           # surviving POSIX helpers + llm script
+nix flake check      # evaluates all three targets + formatting
 ```
-
-This runs basic tests for core helper functions. For comprehensive information about testing, see `.specs/codebase/TESTING.md`.
 
 ---
 
-## Contributing
+## Repository Layout
 
-This is an open-source project. To contribute:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Follow the code conventions in `.specs/codebase/CONVENTIONS.md`
-4. Test your changes: `sh test.sh`
-5. Commit with clear messages
-6. Push and create a pull request
-
-See `.specs/project/ROADMAP.md` for planned features and `.specs/project/STATE.md` for current project status.
+```
+dotfiles/
+├── flake.nix            # Home Manager flake (3 targets, hm app, checks, formatter)
+├── flake.lock           # pinned inputs
+├── home/                # Home Manager modules (default.nix = mkHome)
+├── Brewfile             # manual brew cask inventory (macOS)
+├── setup.sh             # single entry point (nix bootstrap + switch + imperative)
+├── helpers.sh           # POSIX helpers used by setup.sh
+├── test.sh              # helper tests
+├── shml/                # terminal markup library (submodule)
+├── local/bin/           # personal scripts (source for home/local.nix)
+├── terminal-tools/      # starship.toml (source)
+├── git/                 # gitconfig, gitignore, git_template (sources)
+├── tmux/config/         # tmux.conf (source)
+├── nvim/lazyvim/        # LazyVim lua tree (source)
+├── ghostty/config       # ghostty config (source)
+├── opencode/config/     # opencode config + skills (source)
+└── chrome-devtools/bin/ # MCP wrappers (source)
+```
 
 ---
 

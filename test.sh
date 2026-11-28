@@ -7,9 +7,6 @@ exec 3>&1 4>&2
 
 . "$DOTFILES_PATH/helpers.sh"
 
-to_bashrc 'apple=banana'
-to_bashrc 'banana=banana' 'export banana=banana'
-
 # Test get_os
 echo "Testing get_os..."
 os=$(get_os)
@@ -43,16 +40,6 @@ else
   exit 1
 fi
 
-# Test get_shell
-echo "Testing get_shell..."
-shell=$(get_shell)
-if [ "$shell" = "bash" ] || [ "$shell" = "zsh" ]; then
-  echo "✓ get_shell returned valid shell: $shell"
-else
-  echo "✗ get_shell returned invalid shell: $shell"
-  exit 1
-fi
-
 # Test has_gui and is_headless
 echo "Testing has_gui and is_headless..."
 if has_gui; then
@@ -73,48 +60,15 @@ else
   fi
 fi
 
-# Test to_zshrc
-echo "Testing to_zshrc..."
-TEST_ZSHRC="/tmp/test_zshrc_$$"
-touch "$TEST_ZSHRC"
-HOME_BACKUP="$HOME"
-export HOME="/tmp"
-ln -sf "$TEST_ZSHRC" "$HOME/.zshrc"
-to_zshrc 'test_line_zsh'
-if grep -q 'test_line_zsh' "$TEST_ZSHRC"; then
-  echo "✓ to_zshrc successfully appended to .zshrc"
+# Test get_brew_prefix
+echo "Testing get_brew_prefix..."
+brew_prefix=$(get_brew_prefix)
+if [ -n "$brew_prefix" ]; then
+  echo "✓ get_brew_prefix returned: $brew_prefix"
 else
-  echo "✗ to_zshrc failed to append"
-  rm -f "$TEST_ZSHRC" "$HOME/.zshrc"
-  export HOME="$HOME_BACKUP"
+  echo "✗ get_brew_prefix returned an empty value"
   exit 1
 fi
-rm -f "$TEST_ZSHRC" "$HOME/.zshrc"
-export HOME="$HOME_BACKUP"
-
-# Test to_shell_rc
-echo "Testing to_shell_rc..."
-TEST_RC="/tmp/test_shell_rc_$$"
-touch "$TEST_RC"
-HOME_BACKUP="$HOME"
-export HOME="/tmp"
-current_shell=$(get_shell)
-if [ "$current_shell" = "zsh" ]; then
-  ln -sf "$TEST_RC" "$HOME/.zshrc"
-else
-  ln -sf "$TEST_RC" "$HOME/.bashrc"
-fi
-to_shell_rc 'test_line_shell_rc'
-if grep -q 'test_line_shell_rc' "$TEST_RC"; then
-  echo "✓ to_shell_rc successfully dispatched to correct RC file"
-else
-  echo "✗ to_shell_rc failed to dispatch"
-  rm -f "$TEST_RC" "$HOME/.zshrc" "$HOME/.bashrc"
-  export HOME="$HOME_BACKUP"
-  exit 1
-fi
-rm -f "$TEST_RC" "$HOME/.zshrc" "$HOME/.bashrc"
-export HOME="$HOME_BACKUP"
 
 # Test llm script
 echo ""

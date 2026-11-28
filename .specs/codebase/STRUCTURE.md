@@ -2,298 +2,95 @@
 
 **Root:** `/Users/fiuzagr/workspace/fiuzagr/dotfiles` (typically `~/.dotfiles`)
 
+**Updated:** 2026-11-28
+
 ## Directory Tree
 
 ```
 dotfiles/
-├── .git/                          # Git repository
-├── .specs/                        # TLC Spec-Driven documentation (this project)
-│   ├── project/
-│   │   ├── PROJECT.md
-│   │   ├── ROADMAP.md
-│   │   └── STATE.md
-│   └── codebase/
-│       ├── STACK.md
-│       ├── ARCHITECTURE.md
-│       ├── CONVENTIONS.md
-│       ├── STRUCTURE.md
-│       ├── TESTING.md
-│       └── INTEGRATIONS.md
-├── shml/                          # Terminal markup library (submodule)
+├── .git/                            # Git repository
+├── .specs/                          # Project documentation
 ├── flake.nix                        # Home Manager flake (nixos-unstable)
 ├── flake.lock                       # Pinned flake inputs
-├── home/                            # Home Manager module files
-│   └── default.nix                  # mkHome: system/profile -> homeConfiguration
+├── Brewfile                         # Manual brew cask inventory (macOS)
+├── setup.sh                         # Single entry point
+├── helpers.sh                       # POSIX helpers (log, detection, brew prefix)
+├── test.sh                          # Helper tests
+├── shml/                            # Terminal markup library (submodule)
 ├── .gitignore
 ├── README.md
-├── setup.sh                       # Main orchestrator script
-├── helpers.sh                     # Core utility functions
-├── test.sh                        # Test suite
 │
-├── base/                          # System dependencies setup
-│   └── setup.sh
+├── home/                            # Home Manager modules
+│   ├── default.nix                  # mkHome: system/profile -> homeConfiguration
+│   ├── shell.nix                    # bash/zsh, env, aliases, initContent
+│   ├── terminal-tools.nix           # starship/atuin/direnv/fzf/zoxide/carapace + pkgs
+│   ├── local.nix                    # local/bin scripts -> ~/.local/bin
+│   ├── build-tools.nix              # cmake, pkg-config, python3, stow, ...
+│   ├── git.nix                      # programs.git + includes
+│   ├── gpg.nix                      # gnupg + gpg-agent.conf
+│   ├── tmux.nix                     # tmux + ~/.tmux.conf
+│   ├── nvim.nix                     # neovim + LazyVim config
+│   ├── node.nix                     # nodejs, deno, bun
+│   ├── rustup.nix                   # rustup
+│   ├── uv.nix                       # uv + completions
+│   ├── java.nix                     # JDK 17 + JAVA_HOME
+│   ├── opencode.nix                 # opencode + config/skills
+│   ├── chrome-devtools.nix          # chromium (Linux) + MCP wrappers
+│   ├── fonts.nix                    # nerd-fonts (Linux)
+│   └── ghostty.nix                  # ghostty (Linux) + config
 │
-├── shell/                         # Shell configuration
-│   ├── setup.sh
-│   ├── common/
-│   │   └── env
-│   ├── bash/
-│   │   └── env
-│   └── zsh/
-│       └── env
-│
-├── local/                         # Local bin and directory structure
-│   ├── setup.sh
-│   ├── env
-│   └── bin/
-│       └── [custom scripts]
-│
-├── fonts/                         # Font setup and installation
-│   └── setup.sh
-│
-├── homebrew/                      # Homebrew installation and setup
-│   ├── setup.sh
-│   └── env
-│
-├── build-tools/                   # Development tools and libraries via Homebrew
-│   └── setup.sh
-│
-├── node/                          # Node.js, npm, nvm setup
-│   ├── setup.sh
-│   └── env
-│
-├── rustup/                        # Rust toolchain setup
-│   └── setup.sh
-│
-├── uv/                            # UV Python package manager setup
-│   ├── setup.sh
-│   └── env
-│
-├── git/                           # Git configuration
-│   ├── setup.sh
-│   ├── gitconfig
-│   ├── gitignore
-│   └── git_template/
-│       └── [hooks]
-│
-├── gpg/                           # GPG/PGP setup
-│   └── setup.sh
-│
-├── ssh/                           # SSH configuration
-│   └── setup.sh
-│
-├── shell/                         # Shell environment
-│   ├── setup.sh
-│   ├── common/env
-│   ├── bash/env
-│   └── zsh/env
-│
-├── terminal-tools/                # CLI tool replacements and setup
-│   ├── setup.sh
-│   ├── env
-│   └── starship.toml
-│
-├── tmux/                          # Tmux multiplexer setup
-│   ├── setup.sh
-│   └── config/
-│       └── [tmux configs]
-│
-├── nvim/                          # Neovim editor setup
-│   ├── setup.sh
-│   └── lazyvim/
-│       └── lua/
-│           └── [LazyVim config]
-│
-├── ghostty/                       # Ghostty terminal setup
-│   ├── setup.sh
-│   └── config
-│
-├── android/                       # Android SDK setup
-│   ├── setup.sh
-│   └── env
-│
-├── devtoys/                       # DevToys (optional developer tools)
-│   └── setup.sh
-│
-├── opencode/                      # OpenCode AI agent integration
-│   ├── setup.sh
-│   └── config/
-│       ├── opencode.json
-│       ├── skills/               # AI agent skills
-│       │   ├── tlc-spec-driven/
-│       │   ├── agent-browser/
-│       │   ├── figma/
-│       │   └── [other skills]/
-│       └── node_modules/         # AI SDK dependencies
-│
-├── llm/                           # LLM command generator
-│   ├── setup.sh
-│   └── env                        # OpenRouter API key config
-│
-├── test-module/                   # Example/template module
-│   └── setup.sh
-│
-└── [other modules]/               # Additional specialized modules
+├── local/bin/                       # Personal scripts (source for home/local.nix)
+├── terminal-tools/starship.toml     # Starship config (source)
+├── git/                             # gitconfig, gitignore, git_template/ (sources)
+├── tmux/config/tmux.conf            # Tmux config (source)
+├── nvim/lazyvim/                    # LazyVim lua tree (source)
+├── ghostty/config                   # Ghostty config (source)
+├── opencode/config/                 # OpenCode config + skills (source)
+└── chrome-devtools/bin/             # MCP wrapper scripts (source)
 ```
-
-## Module Organization
-
-### Category: System Setup
-
-| Module | Purpose | Key Files |
-|--------|---------|-----------|
-| **base** | System dependencies | setup.sh (installs Xcode CLT, apt packages) |
-| **homebrew** | Package manager | setup.sh, env |
-| **build-tools** | Development tools via Homebrew | setup.sh |
-| **fonts** | Font installation | setup.sh (sets up system fonts) |
-| **local** | Local directory structure | setup.sh, env, bin/ |
-
-### Category: Shell & Terminal
-
-| Module | Purpose | Key Files |
-|--------|---------|-----------|
-| **shell** | Shell configuration | setup.sh, common/env, bash/env, zsh/env |
-| **terminal-tools** | CLI tools | setup.sh, env, starship.toml |
-| **tmux** | Terminal multiplexer | setup.sh, config/ |
-| **ghostty** | Terminal emulator | setup.sh, config |
-
-### Category: Development Tools
-
-| Module | Purpose | Key Files |
-|--------|---------|-----------|
-| **git** | Version control | gitconfig, gitignore, git_template/ |
-| **nvim** | Code editor | setup.sh, lazyvim/lua/ |
-| **node** | JavaScript runtime | setup.sh, env |
-| **rustup** | Rust toolchain | setup.sh |
-| **uv** | Python package manager | setup.sh, env |
-
-### Category: Optional/Specialized
-
-| Module | Purpose | Key Files |
-|--------|---------|-----------|
-| **opencode** | AI agent integration | setup.sh, config/ |
-| **llm** | Natural language to shell commands | setup.sh, env |
-| **devtoys** | Developer tools | setup.sh |
-| **android** | Android development | setup.sh, env |
-| **gpg** | GPG/PGP encryption | setup.sh |
-| **ssh** | SSH configuration | setup.sh |
 
 ## Where Things Live
 
-### Shell Configuration
+### Home Manager
 
-- **User RC files:** ~/.bashrc, ~/.zshrc
-- **Dotfiles config:** ~/.dotfilesrc (created by setup.sh)
-- **Source:** .specs/shell/ modules
+- **Flake targets:** `fiuzagr-darwin` (aarch64-darwin), `fiuzagr-linux-headless`
+  and `fiuzagr-linux-desktop` (x86_64-linux)
+- **Module import:** `home/default.nix` gates GUI modules via `guiModules`
+- **Store references:** config sources stay in the repo and are referenced with
+  relative store paths from `home/*.nix`
 
 ### Git Configuration
 
-- **User config:** ~/.gitconfig (Home Manager managed)
-- **Global includes:** ~/.config/git/personal (unmanaged) and git/gitconfig via store path
-- **Ignore rules:** git/gitignore via store path (core.excludesfile)
-- **Templates:** git/git_template/ via store path (init.templatedir)
+- **HM config:** `~/.config/git/config` (includes store gitconfig + personal)
+- **Identity:** `~/.config/git/personal` (unmanaged, written by bootstrap)
+- **Ignore rules:** `git/gitignore` via store path (`core.excludesfile`)
+- **Templates:** `git/git_template/` via store path (`init.templatedir`)
 
-### Editor Configuration
+### Runtime State (unmanaged, real directories)
 
-- **Neovim:** ~/.config/nvim/lua → symlink to nvim/lazyvim/lua/
-- **Starship:** ~/.config/starship.toml → symlink to terminal-tools/starship.toml
-
-### Local Scripts & Binaries
-
-- **Location:** ~/.local/bin/
-- **Sourced from:** dotfiles/local/bin/
-- **Created by:** link_tree() function in helpers.sh
-
-### Environment Variables
-
-- **Aggregation point:** ~/.dotfilesrc
-- **Created by:** setup.sh
-- **Sources from:** All module/env files
-- **Loaded in:** ~/.bashrc and ~/.zshrc
-
-### OpenCode Skills
-
-- **Location:** ~/.config/opencode/skills/
-- **Sourced from:** opencode/config/skills/
-- **Setup by:** home/opencode.nix (Home Manager)
-
-## Special Directories
-
-### `.specs/`
-
-**Purpose:** TLC Spec-Driven project documentation
-
-**Examples:**
-
-- `project/PROJECT.md` - Project vision and scope
-- `project/ROADMAP.md` - Feature roadmap
-- `project/STATE.md` - Project state and decisions
-- `codebase/STACK.md` - Technology stack
-- `codebase/ARCHITECTURE.md` - System architecture
-- `codebase/CONVENTIONS.md` - Code style guides
-- `codebase/STRUCTURE.md` - Directory structure
-- `codebase/TESTING.md` - Testing strategy
-- `codebase/INTEGRATIONS.md` - External integrations
-
-### `shml/`
-
-**Purpose:** Terminal markup library (git submodule)
-
-**Usage:** Sourced by helpers.sh for colored output (fgc, hr, etc.)
-
-### `git_template/`
-
-**Purpose:** Git hooks to run automatically on certain events
-
-**Examples:**
-
-- `pre-commit` - Runs before commit
-- `post-merge` - Runs after merge
-
-### `opencode/config/skills/`
-
-**Purpose:** AI agent skills mapped by home/opencode.nix
-
-**Structure:**
-
-```
-skills/
-├── tlc-spec-driven/       # This project's workflow
-├── agent-browser/         # Browser automation
-├── figma/                 # Figma design integration
-├── playground-skill/      # Experimental skill
-└── [other skills]/
-```
+- `~/.config/nvim/lazy-lock.json` (LazyVim)
+- `~/.config/opencode/{node_modules,package.json,bun.lock}` (opencode/bun)
+- `~/.nvm`, `~/.rustup`, `~/.jenv`, `~/.android` (toolchain state)
 
 ## Key Configuration Files
 
-| File | Purpose | Created By |
+| File | Purpose | Managed By |
 |------|---------|------------|
-| ~/.dotfilesrc | Main env exports | setup.sh (main) |
-| ~/.bashrc | Bash shell config | to_bashrc() |
-| ~/.zshrc | Zsh shell config | to_zshrc() |
-| ~/.gitconfig | Git user config | home/git.nix (Home Manager) |
-| ~/.config/nvim/lua | Neovim config | home/nvim.nix (Home Manager) |
-| ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix (Home Manager) |
-| ~/.config/ghostty/config | Ghostty config | home/ghostty.nix (Home Manager) |
-| ~/.config/opencode/config | OpenCode config | opencode/setup.sh (symlink) |
-| ~/.local/bin/ | Custom scripts | local/setup.sh (link_tree) |
-| ~/.local/share/llm/history.log | LLM command history | llm/setup.sh |
+| ~/.config/git/config | Git includes/excludes | home/git.nix |
+| ~/.config/git/personal | Git identity (unmanaged) | setup.sh bootstrap |
+| ~/.config/starship.toml | Starship prompt | home/terminal-tools.nix |
+| ~/.config/nvim/{init.lua,lua} | Neovim config | home/nvim.nix |
+| ~/.config/ghostty/config | Ghostty config | home/ghostty.nix |
+| ~/.config/opencode/* | OpenCode config | home/opencode.nix |
+| ~/.tmux.conf | Tmux config | home/tmux.nix |
+| ~/.gnupg/gpg-agent.conf | GPG agent | home/gpg.nix |
+| ~/.local/bin/ | Scripts and shims | home/local.nix + shims |
+| ~/.zshrc, ~/.bashrc | Shell rc | home/shell.nix |
 
-## Dependency Recommendations
-
-**Before running full setup:**
+## Running
 
 ```bash
 git clone https://github.com/fiuzagr/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 sh setup.sh
 ```
-
-**Module order matters (see setup.sh line 60):**
-
-```
-base → homebrew → build-tools → shell → local → fonts → node → rustup → uv → ssh → gpg → git → terminal-tools → tmux → nvim → ghostty → android → devtoys → opencode
-```
-
-This ensures dependencies are installed before modules that need them.

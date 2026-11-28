@@ -6,9 +6,6 @@ set -ae
 DOTFILES_PATH="$(cd -P -- "$(dirname -- "${0}")" && printf '%s\n' "$(pwd -P)")"
 export DOTFILES_PATH
 
-DOTFILESRC_PATH="$HOME/.dotfilesrc"
-export DOTFILESRC_PATH
-
 LOG_FILE="$DOTFILES_PATH/setup.log"
 LOG_MAX_SIZE=$((3 * 1024 * 1024)) # 3MB in bytes
 
@@ -28,9 +25,6 @@ trap 'exec 2>&4 1>&3' 0 1 2 3 15
 exec 1>>"$LOG_FILE" 2>&1
 
 . "$DOTFILES_PATH/helpers.sh"
-
-LEGACY_MODULES="base homebrew"
-GUI_MODULES="devtoys"
 
 NIX_CONFIG="experimental-features = nix-command flakes"
 export NIX_CONFIG
@@ -102,6 +96,64 @@ home_switch() {
     log_error "home-manager switch failed."
     exit 1
   fi
+}
+
+# Install Xcode Command Line Tools when missing (macOS)
+bootstrap_clt() {
+  is_macos || return 0
+  if ! xcode-select -p >/dev/null 2>&1; then
+    log "Installing Xcode Command Line Tools..."
+    xcode-select --install
+    log "Waiting for Xcode Command Line Tools installation..."
+    until xcode-select -p >/dev/null 2>&1; do sleep 5; done
+    log "Xcode Command Line Tools installation complete"
+  else
+    log "Xcode Command Line Tools already installed"
+  fi
+}
+
+# Install Homebrew when missing (macOS casks remain brew-managed)
+bootstrap_brew() {
+  is_macos || return 0
+  BREW_PREFIX=$(get_brew_prefix)
+  if ! command -v brew >/dev/null 2>&1; then
+    log "Installing Homebrew..."
+    NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  else
+    log "Homebrew already installed"
+  fi
+  eval "$("$BREW_PREFIX"/bin/brew shellenv)"
+}
+
+# Install the Android SDK components via sdkmanager (macOS, imperative)
+bootstrap_android() {
+  is_macos || return 0
+  BREW_PREFIX=$(get_brew_prefix)
+  ANDROID_HOME="$BREW_PREFIX/share/android-commandlinetools"
+  if [ ! -d "$ANDROID_HOME" ]; then
+    log 'Installing Android cmdline-tools (brew cask)...'
+    brew install --cask android-commandlinetools
+  fi
+  PATH="$ANDROID_HOME/cmdline-tools/tools/bin:$ANDROID_HOME/platform-tools:$PATH"
+  export PATH
+  if [ -d "$ANDROID_HOME/platform-tools" ]; then
+    log 'Android SDK components already installed.'
+    return 0
+  fi
+  log 'Installing Android SDK components (platform-tools, android-36, build-tools, NDK, emulator)...'
+  yes | sdkmanager --licenses >/dev/null 2>&1
+  sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+  sdkmanager --install "ndk;27.0.12077973"
+  case "$(uname -m)" in
+  arm64 | aarch64) abi="arm64-v8a" ;;
+  x86_64 | amd64) abi="x86_64" ;;
+  *)
+    log_error "Unsupported architecture: $(uname -m)"
+    exit 1
+    ;;
+  esac
+  log "Android emulator ABI: $abi"
+  sdkmanager --install "emulator" "system-images;android-36;google_apis;$abi"
 }
 
 # Interactive Git identity bootstrap writing the unmanaged personal include
@@ -350,19 +402,6 @@ if [ $# -gt 0 ] && [ "$1" = "update" ]; then
   exit $?
 fi
 
-# Export OS, shell, and GUI detection
-DOTFILES_OS=$(get_os)
-export DOTFILES_OS
-
-DOTFILES_SHELL=$(get_shell)
-export DOTFILES_SHELL
-
-DOTFILES_HAS_GUI=0
-if has_gui; then
-  DOTFILES_HAS_GUI=1
-fi
-export DOTFILES_HAS_GUI
-
 echo "$(hr)"
 echo "Setup started at: $(date)"
 echo "User: $(whoami)"
@@ -375,100 +414,22 @@ log "$(a bold 'Running Setup...')"
 log "Log file: $LOG_FILE"
 log "$(hr)"
 
-if [ $# -eq 0 ]; then
-  # (re)create .dotfilesrc while legacy modules register env files
-  echo "#!/usr/bin/env sh" >"$HOME/.dotfilesrc"
-  to_dotfilesrc "export DOTFILES_PATH=\"$DOTFILES_PATH\""
-  to_dotfilesrc "export DOTFILESRC_PATH=\"$DOTFILESRC_PATH\""
-  to_dotfilesrc "export DOTFILES_SHELL=\"$DOTFILES_SHELL\""
-  to_dotfilesrc "export DOTFILES_HAS_GUI=\"$DOTFILES_HAS_GUI\""
-  to_dotfilesrc "alias dotfiles='sh \$DOTFILES_PATH/setup.sh'"
+ensure_nix
+home_switch
 
-  log
-  log "$(hr)"
-  log 'Performing FULL setup (home-manager switch + legacy modules)...'
-  if [ "$DOTFILES_HAS_GUI" -eq 0 ]; then
-    log 'No GUI detected - GUI modules will be skipped'
-    log "GUI modules: $GUI_MODULES"
-  fi
-  log "legacy modules: $LEGACY_MODULES"
-  log
-else
-  if [ ! -f "$DOTFILESRC_PATH" ]; then
-    log_error "Please run full setup first (without parameters)"
-    exit 1
-  fi
-
-  LEGACY_MODULES="$*"
-
-  log
-  log "$(hr)"
-  log "Performing selective legacy setup: $LEGACY_MODULES"
-  log
+# Make bootstrap-time tooling visible (Home Manager profile packages)
+if [ -d "$HOME/.nix-profile/bin" ]; then
+  export PATH="$HOME/.nix-profile/bin:$PATH"
 fi
 
-if [ $# -eq 0 ]; then
-  ensure_nix
-  home_switch
-fi
-
-save_IFS=$IFS
-IFS=' '
-for MODULE in $LEGACY_MODULES; do
-  log
-  log "$(hr)"
-  log "Performing '$MODULE' module setup..."
-
-  if [ ! -f "$DOTFILES_PATH/$MODULE/setup.sh" ]; then
-    log_error "Module '$MODULE' does not exist."
-    exit 1
-  fi
-
-  if [ "$DOTFILES_HAS_GUI" -eq 0 ]; then
-    skip_module=0
-    for gm in $GUI_MODULES; do
-      if [ "$MODULE" = "$gm" ]; then
-        skip_module=1
-        break
-      fi
-    done
-    if [ $skip_module -eq 1 ]; then
-      log "Skipping GUI module '$MODULE' (no graphical environment)"
-      continue
-    fi
-  fi
-
-  # Execute module in subshell to isolate error handling from set -e
-  set +e
-  # shellcheck disable=SC1090
-  (
-    set -e
-    . "$DOTFILES_PATH/$MODULE/setup.sh"
-  )
-  MODULE_EXIT_CODE=$?
-  set -e
-
-  if [ $MODULE_EXIT_CODE -ne 0 ]; then
-    log_error "Module '$MODULE' setup failed." "$LOG_FILE"
-    exit 1
-  fi
-
-  # Source module's env file into parent shell so subsequent
-  # modules inherit exported variables (e.g. brew PATH from homebrew)
-  if [ -f "$DOTFILES_PATH/$MODULE/env" ]; then
-    # shellcheck disable=SC1090
-    . "$DOTFILES_PATH/$MODULE/env"
-  fi
-done
-IFS=$save_IFS
-
-if [ $# -eq 0 ]; then
-  bootstrap_git_identity
-  bootstrap_gpg
-  bootstrap_rustup
-  bootstrap_fonts
-  bootstrap_ssh
-fi
+bootstrap_clt
+bootstrap_brew
+bootstrap_android
+bootstrap_git_identity
+bootstrap_gpg
+bootstrap_rustup
+bootstrap_fonts
+bootstrap_ssh
 
 log
 log "$(hr)"

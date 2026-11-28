@@ -3,9 +3,27 @@
 }:
 
 let
-  legacyBridge = ''
-    # Bridge to the dotfiles env registry while legacy modules migrate
-    [ -s "$HOME/.dotfilesrc" ] && . "$HOME/.dotfilesrc"
+  extraInit = ''
+    # Homebrew (macOS casks remain brew-managed)
+    if [ -d "/opt/homebrew" ]; then
+      eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -d "/usr/local/Homebrew" ]; then
+      eval "$(/usr/local/bin/brew shellenv)"
+    fi
+
+    # Android SDK (imperative, brew cmdline-tools)
+    if [ -d "/opt/homebrew/share/android-commandlinetools" ]; then
+      ANDROID_HOME="/opt/homebrew/share/android-commandlinetools"
+    elif [ -d "/usr/local/share/android-commandlinetools" ]; then
+      ANDROID_HOME="/usr/local/share/android-commandlinetools"
+    fi
+    if [ -n "$ANDROID_HOME" ]; then
+      ANDROID_USER_HOME="$HOME/.android"
+      PATH="$ANDROID_HOME/cmdline-tools/tools/bin:$PATH"
+      PATH="$ANDROID_HOME/emulator:$PATH"
+      PATH="$ANDROID_HOME/platform-tools:$PATH"
+      export ANDROID_USER_HOME ANDROID_HOME PATH
+    fi
 
     # Escape hatch for user-managed environment additions
     [ -s "$HOME/.envrc" ] && . "$HOME/.envrc"
@@ -33,12 +51,12 @@ in
 
   programs.bash = {
     enable = true;
-    initExtra = legacyBridge;
+    initExtra = extraInit;
   };
 
   programs.zsh = {
     enable = true;
-    initContent = legacyBridge;
+    initContent = extraInit;
     history = {
       path = "\$HOME/.zsh_history";
       size = 10000;
