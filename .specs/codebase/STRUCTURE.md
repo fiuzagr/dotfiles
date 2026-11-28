@@ -53,8 +53,8 @@ dotfiles/
 
 ### Home Manager
 
-- **Flake targets:** `fiuzagr-darwin` (aarch64-darwin), `fiuzagr-linux-headless`
-  and `fiuzagr-linux-desktop` (x86_64-linux)
+- **Flake targets:** `dotfiles-darwin` (aarch64-darwin), `dotfiles-linux-headless`
+  and `dotfiles-linux-desktop` (x86_64-linux)
 - **Module import:** `home/default.nix` gates GUI modules via `guiModules`
 - **Store references:** config sources stay in the repo and are referenced with
   relative store paths from `home/*.nix`

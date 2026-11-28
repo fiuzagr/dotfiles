@@ -78,11 +78,11 @@ detect_home_target() {
       log_error "Unsupported macOS architecture: $hm_arch"
       exit 1
     fi
-    printf '%s\n' "fiuzagr-darwin"
+    printf '%s\n' "dotfiles-darwin"
   elif has_gui; then
-    printf '%s\n' "fiuzagr-linux-desktop"
+    printf '%s\n' "dotfiles-linux-desktop"
   else
-    printf '%s\n' "fiuzagr-linux-headless"
+    printf '%s\n' "dotfiles-linux-headless"
   fi
 }
 

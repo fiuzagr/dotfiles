@@ -23,7 +23,7 @@ dotfiles/
 1. **Declarative-first:** packages and configuration are HM modules; repo config
    files are referenced from the store (editing requires a switch).
 2. **Three flake targets:** `mkHome { system, profile }` builds
-   `fiuzagr-darwin`, `fiuzagr-linux-headless`, `fiuzagr-linux-desktop`.
+   `dotfiles-darwin`, `dotfiles-linux-headless`, `dotfiles-linux-desktop`.
    GUI modules are gated by profile (`guiModules`), replacing the old
    two-phase headless setup.
 3. **Imperative residue:** only stateful/interactive steps remain in setup.sh

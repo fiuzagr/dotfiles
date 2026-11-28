@@ -24,17 +24,17 @@
     in
     {
       homeConfigurations = {
-        "fiuzagr-darwin" = import ./home {
+        "dotfiles-darwin" = import ./home {
           inherit nixpkgs home-manager;
           system = "aarch64-darwin";
           profile = "darwin";
         };
-        "fiuzagr-linux-headless" = import ./home {
+        "dotfiles-linux-headless" = import ./home {
           inherit nixpkgs home-manager;
           system = "x86_64-linux";
           profile = "linux-headless";
         };
-        "fiuzagr-linux-desktop" = import ./home {
+        "dotfiles-linux-desktop" = import ./home {
           inherit nixpkgs home-manager;
           system = "x86_64-linux";
           profile = "linux-desktop";
@@ -50,11 +50,11 @@
       });
 
       checks = {
-        aarch64-darwin.fiuzagr-darwin = self.homeConfigurations."fiuzagr-darwin".activationPackage;
-        x86_64-linux.fiuzagr-linux-headless =
-          self.homeConfigurations."fiuzagr-linux-headless".activationPackage;
-        x86_64-linux.fiuzagr-linux-desktop =
-          self.homeConfigurations."fiuzagr-linux-desktop".activationPackage;
+        aarch64-darwin.dotfiles-darwin = self.homeConfigurations."dotfiles-darwin".activationPackage;
+        x86_64-linux.dotfiles-linux-headless =
+          self.homeConfigurations."dotfiles-linux-headless".activationPackage;
+        x86_64-linux.dotfiles-linux-desktop =
+          self.homeConfigurations."dotfiles-linux-desktop".activationPackage;
       };
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);

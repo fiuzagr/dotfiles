@@ -47,7 +47,7 @@ That is the only command. On a fresh machine it installs Nix (Determinate System
 1. **Nix bootstrap** — uses an existing Nix install or installs it via the
    [Determinate Systems installer](https://zero-to-nix.com) (macOS + any Linux distro, flakes enabled).
 2. **Target detection** — `get_os` + `has_gui` + `uname -m` pick the flake target:
-   `fiuzagr-darwin`, `fiuzagr-linux-headless` or `fiuzagr-linux-desktop`.
+   `dotfiles-darwin`, `dotfiles-linux-headless` or `dotfiles-linux-desktop`.
 3. **Home Manager switch** — `nix run .#hm -- switch --flake .#<target>` installs
    all packages and deploys all managed configuration atomically.
 4. **Imperative bootstrap** — stateful/interactive steps only (see below).
@@ -81,12 +81,12 @@ Files replaced during activation are preserved with a `.backup` extension.
 
 ## Tech Stack
 
-| Component | Technology | Details |
-|-----------|-----------|---------|
-| **Configuration** | Nix Home Manager | flake, `nixpkgs` nixos-unstable pin |
-| **Packages** | nixpkgs | single entry point via `home.packages` |
-| **Language (scripts)** | POSIX Shell (sh) | no bash/zsh-specific features |
-| **Homebrew** | macOS only | casks nix cannot provide (see Brewfile) |
+| Component              | Technology       | Details                                 |
+| ---------------------- | ---------------- | --------------------------------------- |
+| **Configuration**      | Nix Home Manager | flake, `nixpkgs` nixos-unstable pin     |
+| **Packages**           | nixpkgs          | single entry point via `home.packages`  |
+| **Language (scripts)** | POSIX Shell (sh) | no bash/zsh-specific features           |
+| **Homebrew**           | macOS only       | casks nix cannot provide (see Brewfile) |
 
 ---
 
@@ -94,24 +94,24 @@ Files replaced during activation are preserved with a `.backup` extension.
 
 All declarative configuration lives in `home/*.nix`, imported by `home/default.nix`:
 
-| Module | Provides |
-|--------|----------|
-| `shell.nix` | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch |
-| `terminal-tools.nix` | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch/bbrew, cat/cd shims |
-| `local.nix` | `local/bin` scripts mapped into `~/.local/bin` |
-| `build-tools.nix` | cmake, pkg-config, python3, stow, unzip, wget (+ xsel/xclip on Linux GUI) |
-| `git.nix` | git with included config, gh, gnupg |
-| `gpg.nix` | gnupg, `~/.gnupg/gpg-agent.conf` |
-| `tmux.nix` | tmux + `~/.tmux.conf` |
-| `nvim.nix` | neovim + LazyVim config |
-| `node.nix` | nodejs LTS, deno, bun |
-| `rustup.nix` | rustup |
-| `uv.nix` | uv + dynamic completions |
-| `java.nix` | JDK 17 (Zulu on macOS), `JAVA_HOME` |
-| `opencode.nix` | opencode + config/skills |
-| `chrome-devtools.nix` | chromium (Linux), MCP wrappers, `google-chrome` shim (macOS) |
-| `fonts.nix` | nerd-fonts (Linux) |
-| `ghostty.nix` | ghostty (Linux) + config (both platforms) |
+| Module                | Provides                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `shell.nix`           | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch                    |
+| `terminal-tools.nix`  | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch/bbrew, cat/cd shims |
+| `local.nix`           | `local/bin` scripts mapped into `~/.local/bin`                                                                            |
+| `build-tools.nix`     | cmake, pkg-config, python3, stow, unzip, wget (+ xsel/xclip on Linux GUI)                                                 |
+| `git.nix`             | git with included config, gh, gnupg                                                                                       |
+| `gpg.nix`             | gnupg, `~/.gnupg/gpg-agent.conf`                                                                                          |
+| `tmux.nix`            | tmux + `~/.tmux.conf`                                                                                                     |
+| `nvim.nix`            | neovim + LazyVim config                                                                                                   |
+| `node.nix`            | nodejs LTS, deno, bun                                                                                                     |
+| `rustup.nix`          | rustup                                                                                                                    |
+| `uv.nix`              | uv + dynamic completions                                                                                                  |
+| `java.nix`            | JDK 17 (Zulu on macOS), `JAVA_HOME`                                                                                       |
+| `opencode.nix`        | opencode + config/skills                                                                                                  |
+| `chrome-devtools.nix` | chromium (Linux), MCP wrappers, `google-chrome` shim (macOS)                                                              |
+| `fonts.nix`           | nerd-fonts (Linux)                                                                                                        |
+| `ghostty.nix`         | ghostty (Linux) + config (both platforms)                                                                                 |
 
 Source files referenced by the store (`starship.toml`, `tmux.conf`, LazyVim tree, git configs, `local/bin`, `opencode/config`) stay in the repository as the single source of truth.
 
@@ -180,8 +180,6 @@ dotfiles/
 
 ## License
 
-Licensed under MIT. See LICENSE file for details.
+[![CC0](https://licensebuttons.net)](https://creativecommons.org)
 
----
-
-> Chupinhado from <https://github.com/luanfrv0/dotfiles>
+To the extent possible under law, **fiuzagr** has waived all copyright and related or neighboring rights to **fiuzagr/dotfiles**. See the [LICENSE](LICENSE) file for details.

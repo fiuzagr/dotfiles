@@ -44,7 +44,7 @@
 ## Flake Checks
 
 `nix flake check` evaluates all three home configurations
-(`fiuzagr-darwin`, `fiuzagr-linux-headless`, `fiuzagr-linux-desktop`) and
+(`dotfiles-darwin`, `dotfiles-linux-headless`, `dotfiles-linux-desktop`) and
 builds their activation packages on the current system. `nix fmt` enforces
 nixfmt formatting; run `nix fmt . -- --check` to verify without writing.
 
