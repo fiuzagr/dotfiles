@@ -107,7 +107,7 @@ All declarative configuration lives in `nix/*.nix`, imported by `nix/default.nix
 | `git.nix`             | git with included config, gh, gnupg                                                                                       |
 | `gpg.nix`             | gnupg, `~/.gnupg/gpg-agent.conf`                                                                                          |
 | `tmux.nix`            | tmux + `~/.tmux.conf`                                                                                                     |
-| `nvim.nix`            | neovim + LazyVim config                                                                                                   |
+| `nvim.nix`            | neovim, tree-sitter CLI + LazyVim config                                                                                  |
 | `node.nix`            | nodejs LTS, deno, bun                                                                                                     |
 | `rustup.nix`          | rustup                                                                                                                    |
 | `uv.nix`              | uv + dynamic completions                                                                                                  |

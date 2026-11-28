@@ -29,7 +29,7 @@ dotfiles/
 │   ├── git.nix                        # programs.git + includes
 │   ├── gpg.nix                        # gnupg + gpg-agent.conf
 │   ├── tmux.nix                       # tmux + ~/.tmux.conf
-│   ├── nvim.nix                       # neovim + LazyVim config
+│   ├── nvim.nix                       # neovim, tree-sitter CLI + LazyVim
 │   ├── node.nix                       # nodejs, deno, bun
 │   ├── rustup.nix                     # rustup
 │   ├── uv.nix                         # uv + completions
