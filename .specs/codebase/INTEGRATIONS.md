@@ -386,7 +386,7 @@ xdg.configFile."ghostty/config".source = ../ghostty/config;
 
 **Purpose:** Remote access and key-based authentication
 
-**Implementation:** `ssh/setup.sh`
+**Implementation:** `setup.sh` imperative phase (`bootstrap_ssh`)
 
 **Configuration:** SSH key setup and known_hosts management
 

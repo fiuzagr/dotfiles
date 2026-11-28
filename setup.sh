@@ -30,7 +30,6 @@ exec 1>>"$LOG_FILE" 2>&1
 . "$DOTFILES_PATH/helpers.sh"
 
 LEGACY_MODULES="base homebrew"
-LEGACY_MODULES="$LEGACY_MODULES ssh"
 GUI_MODULES="devtoys"
 
 NIX_CONFIG="experimental-features = nix-command flakes"
@@ -253,6 +252,38 @@ bootstrap_fonts() {
   fi
 }
 
+# First-run SSH key bootstrap (idempotent)
+bootstrap_ssh() {
+  if [ -f "$HOME/.ssh/id_rsa" ]; then
+    if is_macos; then
+      copy_cmd="pbcopy < ~/.ssh/id_rsa.pub"
+    elif is_headless; then
+      copy_cmd="cat ~/.ssh/id_rsa.pub"
+    else
+      copy_cmd="xclip -selection clipboard < ~/.ssh/id_rsa.pub"
+    fi
+    log "RSA SSH key already exists. Skipping generation."
+    log "run '$copy_cmd' to copy public key"
+    return 0
+  fi
+  log 'Generating RSA 4096 SSH key...'
+  ssh-keygen -t rsa -b 4096 -N "" -f "$HOME/.ssh/id_rsa"
+  if ! is_headless; then
+    <"$HOME/.ssh/id_rsa.pub" tee /dev/tty | copy_to_clipboard
+  fi
+  if is_macos; then
+    copy_cmd="pbcopy < ~/.ssh/id_rsa.pub"
+  elif is_headless; then
+    copy_cmd="cat ~/.ssh/id_rsa.pub"
+  else
+    copy_cmd="xclip -selection clipboard < ~/.ssh/id_rsa.pub"
+  fi
+  log
+  log "New RSA SSH PUBLIC KEY copied to clipboard !!!"
+  log "run '$copy_cmd' to copy it again"
+  log
+}
+
 dotfiles_update() {
   log
   log "$(hr)"
@@ -436,6 +467,7 @@ if [ $# -eq 0 ]; then
   bootstrap_gpg
   bootstrap_rustup
   bootstrap_fonts
+  bootstrap_ssh
 fi
 
 log

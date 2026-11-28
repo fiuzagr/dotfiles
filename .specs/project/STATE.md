@@ -96,6 +96,7 @@ Explored complete codebase structure:
 - **chrome-devtools pulled forward from Wave 2 (Nov 28):** the brew `chromium` cask was disabled (Gatekeeper, 2026-09-01), killing the legacy module and the plan's fallback. nixpkgs chromium turned out Linux-only in current unstable (the plan's darwin verification is outdated). Migration: chromium from nixpkgs on Linux; on darwin a managed `~/.local/bin/google-chrome` shim wraps the already-installed Google Chrome app (the legacy wrappers detect it via PATH). `chrome-devtools-mcp` is actively used by opencode.json, so the wrappers must stay working.
 - **Phase 2 fonts:** Migrated to `home/fonts.nix` (nerd-fonts 3.5.0 fira-code/jetbrains-mono from nixpkgs, GUI-gated). nixpkgs fonts do not surface in CoreText on macOS with standalone HM, so darwin keeps the plan's imperative fallback: `bootstrap_fonts` in setup.sh re-creates the legacy wget-zip install into `~/Library/Fonts` (idempotent, skipped when the fonts are present).
 - **Phase 2 ghostty:** Migrated to `home/ghostty.nix` (ghostty from nixpkgs on Linux, GUI-gated; `~/.config/ghostty/config` HM-managed on both platforms). nixpkgs ghostty 1.4.0 is Linux-only (`meta.platforms`), so macOS keeps the brew cask — second forced deviation from the plan's Wave 2, same pattern as chromium.
+- **Phase 3 ssh:** The module was purely imperative; its ssh-keygen RSA 4096 flow moved verbatim to `bootstrap_ssh` in the setup.sh imperative phase. The `ssh/` directory is gone.
 
 ## Recent Changes (Feb 2025)
 
