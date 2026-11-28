@@ -38,6 +38,10 @@ exec $SHELL
 
 That is the only command. On a fresh machine it installs Nix (Determinate Systems installer), applies the Home Manager configuration and runs the imperative bootstrap.
 
+The username and home directory are read from the environment at switch
+time (`USER`/`LOGNAME`/`HOME`) — no per-user configuration is stored in
+the repository, so any user on any machine can run the same flake.
+
 ---
 
 ## What Setup Does

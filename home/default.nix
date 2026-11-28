@@ -9,11 +9,33 @@ let
   lib = nixpkgs.lib;
 
   commonModule =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
+    let
+      username =
+        let
+          user = builtins.getEnv "USER";
+          login = builtins.getEnv "LOGNAME";
+        in
+        if user != "" then
+          user
+        else if login != "" then
+          login
+        else
+          "dotfiles";
+      homeDirectory =
+        let
+          home = builtins.getEnv "HOME";
+        in
+        if home != "" then
+          home
+        else if pkgs.stdenv.hostPlatform.isDarwin then
+          "/Users/${username}"
+        else
+          "/home/${username}";
+    in
     {
-      home.username = "fiuzagr";
-      home.homeDirectory =
-        if pkgs.stdenv.hostPlatform.isDarwin then "/Users/fiuzagr" else "/home/fiuzagr";
+      home.username = lib.mkDefault username;
+      home.homeDirectory = lib.mkDefault homeDirectory;
       home.stateVersion = "25.05";
       home.backupFileExtension = "backup";
     };

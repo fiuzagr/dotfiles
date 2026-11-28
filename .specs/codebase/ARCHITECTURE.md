@@ -29,8 +29,9 @@ dotfiles/
 3. **Imperative residue:** only stateful/interactive steps remain in setup.sh
    (Xcode CLT, Homebrew, Android SDK, git identity, GPG key, rustup/fonts/ssh
    first-run).
-4. **Username hardcoded:** `fiuzagr` (personal repo); `home.homeDirectory`
-   derives from the platform.
+4. **Username from the environment:** `home.username` and `home.homeDirectory`
+   are resolved from `USER`/`LOGNAME`/`HOME` at switch time (`--impure` eval);
+   nothing user-specific is stored in the repository.
 
 ## Data Flow
 

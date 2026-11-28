@@ -92,7 +92,7 @@ home_switch() {
   log "Home Manager target: $hm_target"
   log "Running home-manager switch (first run may take a while)..."
   if ! nix run "$DOTFILES_PATH"#hm -- \
-    switch --flake "$DOTFILES_PATH#$hm_target"; then
+    switch --flake "$DOTFILES_PATH#$hm_target" --impure; then
     log_error "home-manager switch failed."
     exit 1
   fi
