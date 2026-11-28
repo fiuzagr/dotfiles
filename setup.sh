@@ -123,6 +123,8 @@ bootstrap_brew() {
     log "Homebrew already installed"
   fi
   eval "$("$BREW_PREFIX"/bin/brew shellenv)"
+  log "Installing brew casks from Brewfile..."
+  brew bundle --file="$DOTFILES_PATH/Brewfile"
 }
 
 # Install the Android SDK components via sdkmanager (macOS, imperative)

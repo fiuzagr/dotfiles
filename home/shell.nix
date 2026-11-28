@@ -4,12 +4,20 @@
 
 let
   extraInit = ''
-    # Homebrew (macOS casks remain brew-managed)
+    # Homebrew (macOS casks remain brew-managed; appended as fallback
+    # after nix so nixpkgs binaries always take precedence)
     if [ -d "/opt/homebrew" ]; then
-      eval "$(/opt/homebrew/bin/brew shellenv)"
+      HOMEBREW_PREFIX="/opt/homebrew"
+      HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+      HOMEBREW_REPOSITORY="/opt/homebrew"
+      PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
     elif [ -d "/usr/local/Homebrew" ]; then
-      eval "$(/usr/local/bin/brew shellenv)"
+      HOMEBREW_PREFIX="/usr/local"
+      HOMEBREW_CELLAR="/usr/local/Cellar"
+      HOMEBREW_REPOSITORY="/usr/local"
+      PATH="$PATH:/usr/local/bin:/usr/local/sbin"
     fi
+    export HOMEBREW_PREFIX HOMEBREW_CELLAR HOMEBREW_REPOSITORY PATH
 
     # Android SDK (imperative, brew cmdline-tools)
     if [ -d "/opt/homebrew/share/android-commandlinetools" ]; then
@@ -31,6 +39,12 @@ let
     # Source the Nix profile when installed
     if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
       . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+    fi
+
+    # Ensure the nix profile takes precedence over Homebrew
+    if [ -d "$HOME/.nix-profile/bin" ]; then
+      PATH="$HOME/.nix-profile/bin:$PATH"
+      export PATH
     fi
   '';
 in
