@@ -25,7 +25,7 @@ dotfiles/
 │   ├── shell.nix                      # bash/zsh, env, aliases, initContent
 │   ├── terminal-tools.nix             # starship/atuin/direnv/fzf/zoxide/carapace + pkgs
 │   ├── local.nix                      # bin/ scripts -> ~/.local/bin
-│   ├── build-tools.nix                # cmake, pkg-config, python3, stow, ...
+│   ├── build-tools.nix                # cmake, gcc (Linux), pkg-config, python3, ...
 │   ├── git.nix                        # programs.git + includes
 │   ├── gpg.nix                        # gnupg + gpg-agent.conf
 │   ├── tmux.nix                       # tmux + ~/.tmux.conf

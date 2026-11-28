@@ -103,7 +103,7 @@ All declarative configuration lives in `nix/*.nix`, imported by `nix/default.nix
 | `shell.nix`           | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch                    |
 | `terminal-tools.nix`  | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch, cat/cd shims       |
 | `local.nix`           | `bin/` scripts (personal, MCP wrappers, `hopencode`) mapped into `~/.local/bin`                                          |
-| `build-tools.nix`     | cmake, pkg-config, python3, unzip, wget (+ xsel/xclip on Linux GUI)                                                       |
+| `build-tools.nix`     | cmake, gcc (Linux), pkg-config, python3, unzip, wget (+ xsel/xclip on Linux GUI)                                          |
 | `git.nix`             | git with included config, gh, gnupg                                                                                       |
 | `gpg.nix`             | gnupg, `~/.gnupg/gpg-agent.conf`                                                                                          |
 | `tmux.nix`            | tmux + `~/.tmux.conf`                                                                                                     |

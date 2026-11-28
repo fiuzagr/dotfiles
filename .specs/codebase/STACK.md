@@ -25,7 +25,7 @@
 - **Editor:** Neovim (with LazyVim)
 - **Version Control:** Git + GitHub CLI (gh)
 - **Fuzzy Finder:** fzf
-- **Build Tools:** cmake, pkg-config, python3
+- **Build Tools:** cmake, gcc (Linux), pkg-config, python3
 
 ## Language Runtimes
 

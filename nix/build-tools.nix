@@ -13,6 +13,9 @@
     pkgs.unzip
     pkgs.wget
   ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    pkgs.gcc
+  ]
   ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux && gui) [
     pkgs.xsel
     pkgs.xclip
