@@ -29,7 +29,7 @@ exec 1>>"$LOG_FILE" 2>&1
 
 . "$DOTFILES_PATH/helpers.sh"
 
-LEGACY_MODULES="base homebrew fonts"
+LEGACY_MODULES="base homebrew"
 LEGACY_MODULES="$LEGACY_MODULES ssh"
 LEGACY_MODULES="$LEGACY_MODULES ghostty"
 GUI_MODULES="fonts ghostty devtoys"
@@ -233,6 +233,27 @@ bootstrap_rustup() {
   rustup default stable
 }
 
+# First-run Nerd Fonts install for macOS (idempotent)
+bootstrap_fonts() {
+  is_macos || return 0
+  FONTS_DIR="$HOME/Library/Fonts"
+  if [ -d "$FONTS_DIR/FiraCode" ] && [ -d "$FONTS_DIR/JetBrainsMono" ]; then
+    return 0
+  fi
+  mkdir -p "$FONTS_DIR"
+  log 'Downloading Nerd Fonts (FiraCode, JetBrainsMono)...'
+  if [ ! -d "$FONTS_DIR/FiraCode" ]; then
+    curl -fL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FiraCode.zip \
+      -o /tmp/FiraCode.zip
+    unzip -o /tmp/FiraCode.zip -d "$FONTS_DIR/FiraCode/"
+  fi
+  if [ ! -d "$FONTS_DIR/JetBrainsMono" ]; then
+    curl -fL https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/JetBrainsMono.zip \
+      -o /tmp/JetBrainsMono.zip
+    unzip -o /tmp/JetBrainsMono.zip -d "$FONTS_DIR/JetBrainsMono/"
+  fi
+}
+
 dotfiles_update() {
   log
   log "$(hr)"
@@ -415,6 +436,7 @@ if [ $# -eq 0 ]; then
   bootstrap_git_identity
   bootstrap_gpg
   bootstrap_rustup
+  bootstrap_fonts
 fi
 
 log

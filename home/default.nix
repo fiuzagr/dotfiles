@@ -36,7 +36,9 @@ let
     ./uv.nix
   ];
 
-  guiModules = lib.optionals (profile != "linux-headless") [ ];
+  guiModules = lib.optionals (profile != "linux-headless") [
+    ./fonts.nix
+  ];
 in
 home-manager.lib.homeManagerConfiguration {
   pkgs = nixpkgs.legacyPackages.${system};
