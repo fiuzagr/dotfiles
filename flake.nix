@@ -24,17 +24,17 @@
     in
     {
       homeConfigurations = {
-        "dotfiles-darwin" = import ./home {
+        "dotfiles-darwin" = import ./nix {
           inherit nixpkgs home-manager;
           system = "aarch64-darwin";
           profile = "darwin";
         };
-        "dotfiles-linux-headless" = import ./home {
+        "dotfiles-linux-headless" = import ./nix {
           inherit nixpkgs home-manager;
           system = "x86_64-linux";
           profile = "linux-headless";
         };
-        "dotfiles-linux-desktop" = import ./home {
+        "dotfiles-linux-desktop" = import ./nix {
           inherit nixpkgs home-manager;
           system = "x86_64-linux";
           profile = "linux-desktop";
@@ -57,6 +57,21 @@
           self.homeConfigurations."dotfiles-linux-desktop".activationPackage;
       };
 
-      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+      formatter = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        pkgs.writeShellScriptBin "formatter" ''
+          if [ "$#" -eq 0 ]; then
+            if [ -d .git ]; then
+              set -- $(git ls-files '*.nix')
+            else
+              set -- $(find . -name '*.nix' -not -path './.git/*')
+            fi
+          fi
+          exec "${pkgs.nixfmt}/bin/nixfmt" "$@"
+        ''
+      );
     };
 }

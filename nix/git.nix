@@ -12,12 +12,12 @@
   programs.git = {
     enable = true;
     includes = [
-      { path = ../git/gitconfig; }
+      { path = ../config/gitconfig; }
       { path = "~/.config/git/personal"; }
     ];
     settings = {
-      core.excludesfile = "${../git/gitignore}";
-      init.templatedir = "${../git/git_template}";
+      core.excludesfile = "${../config/gitignore}";
+      init.templatedir = "${../config/git_template}";
     };
   };
 }

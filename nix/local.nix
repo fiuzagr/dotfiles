@@ -4,7 +4,7 @@
 }:
 
 let
-  binDir = ../local/bin;
+  binDir = ../bin;
   binFiles = lib.filterAttrs (name: type: type == "regular" && !lib.hasPrefix "." name) (
     builtins.readDir binDir
   );

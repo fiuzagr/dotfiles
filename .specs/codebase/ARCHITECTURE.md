@@ -9,7 +9,7 @@
 ```
 dotfiles/
 ├── flake.nix             # Home Manager flake (3 targets, hm app, checks, formatter)
-├── home/                 # HM modules (default.nix = mkHome)
+├── nix/                 # HM modules (default.nix = mkHome)
 │   └── <module>.nix      # one module per domain
 ├── setup.sh              # single entry point (bootstrap + switch + imperative)
 ├── helpers.sh            # POSIX helpers (log, OS/GUI detection, brew prefix)
@@ -75,7 +75,7 @@ bootstrap_x() {
 
 ### Shell Environment Pattern
 
-`home/shell.nix` owns sessionVariables, aliases and `initExtra`/`initContent`.
+`nix/shell.nix` owns sessionVariables, aliases and `initExtra`/`initContent`.
 The `~/.envrc` escape hatch keeps user-managed additions outside the flake.
 Secrets (`OPENROUTER_API_KEY`) never enter the flake.
 

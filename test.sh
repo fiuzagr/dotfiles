@@ -74,7 +74,7 @@ fi
 echo ""
 echo "Testing llm script..."
 
-LLM_SCRIPT="$DOTFILES_PATH/local/bin/llm"
+LLM_SCRIPT="$DOTFILES_PATH/bin/llm"
 
 # Test llm usage message (no args)
 echo "Testing llm usage message..."

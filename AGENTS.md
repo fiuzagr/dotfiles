@@ -19,8 +19,8 @@ sh test.sh                        # Run tests
 
 ### Migration
 
-All declarative configuration lives in `home/*.nix`, imported by
-`home/default.nix` (`mkHome`: system + profile → homeConfiguration).
+All declarative configuration lives in `nix/*.nix`, imported by
+`nix/default.nix` (`mkHome`: system + profile → homeConfiguration).
 Stateful/interactive steps are imperative bootstrap functions in `setup.sh`.
 
 ---
@@ -37,7 +37,7 @@ Stateful/interactive steps are imperative bootstrap functions in `setup.sh`.
 
 **Nix:**
 
-- One module per domain in `home/`; import it from `home/default.nix`
+- One module per domain in `nix/`; import it from `nix/default.nix`
 - GUI-gated modules go into `guiModules` (skipped on `linux-headless`)
 - Reference repo config files from the store (`../<dir>/file`), never copy them
 - Run `nix fmt` (nixfmt) and `nix flake check` before committing

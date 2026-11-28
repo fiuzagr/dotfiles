@@ -22,7 +22,7 @@
 
   programs.starship = {
     enable = true;
-    settings = builtins.fromTOML (builtins.readFile ../terminal-tools/starship.toml);
+    settings = builtins.fromTOML (builtins.readFile ../config/starship.toml);
   };
 
   programs.atuin.enable = true;

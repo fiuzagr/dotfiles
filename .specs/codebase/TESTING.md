@@ -27,7 +27,7 @@
 3. `has_gui()` / `is_headless()` - GUI detection (mutual exclusion)
 4. `get_brew_prefix()` - Homebrew prefix resolution
 
-### `local/bin/llm` script
+### `bin/llm` script
 
 1. Usage message when called without arguments
 2. `OPENROUTER_API_KEY` validation error

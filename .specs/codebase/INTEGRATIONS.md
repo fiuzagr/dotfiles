@@ -10,12 +10,12 @@
 
 **Purpose:** Primary package source and configuration management
 
-**Implementation:** `flake.nix`, `home/*.nix`
+**Implementation:** `flake.nix`, `nix/*.nix`
 
 **Configuration:**
 
 - Flake input `nixpkgs` pinned to `nixos-unstable` (`flake.lock`)
-- All CLI packages via `home.packages` in `home/*.nix`
+- All CLI packages via `home.packages` in `nix/*.nix`
 - Binary cache: https://cache.nixos.org
 
 ### Homebrew (macOS only)
@@ -29,7 +29,7 @@
 **Configuration:**
 
 ```sh
-eval "$(/opt/homebrew/bin/brew shellenv)"   # sourced by home/shell.nix initContent
+eval "$(/opt/homebrew/bin/brew shellenv)"   # sourced by nix/shell.nix initContent
 ```
 
 **Casks in Brewfile:** ghostty, devtoys, android-commandlinetools, personal apps
@@ -47,14 +47,14 @@ eval "$(/opt/homebrew/bin/brew shellenv)"   # sourced by home/shell.nix initCont
 `sdkmanager` installs platform-tools, `platforms;android-36`,
 `build-tools;36.0.0`, NDK 27, emulator + system image (arch-dependent).
 
-**Configuration:** `home/shell.nix` initContent sets `ANDROID_HOME`
+**Configuration:** `nix/shell.nix` initContent sets `ANDROID_HOME`
 (brew prefix), `ANDROID_USER_HOME` and PATH entries.
 
 ## Git Integration
 
-**Implementation:** `home/git.nix` + `setup.sh` bootstraps
+**Implementation:** `nix/git.nix` + `setup.sh` bootstraps
 
-- `programs.git` includes the store-managed `git/gitconfig` (aliases, GPG
+- `programs.git` includes the store-managed `config/gitconfig` (aliases, GPG
   signing, difftool) and the unmanaged `~/.config/git/personal`
 - `core.excludesfile` and `init.templatedir` point at store paths
 - Identity and signing key live in `~/.config/git/personal` (unmanaged)
@@ -62,13 +62,13 @@ eval "$(/opt/homebrew/bin/brew shellenv)"   # sourced by home/shell.nix initCont
 
 ### GitHub CLI (gh)
 
-**Implementation:** `home/git.nix` (`home.packages`)
+**Implementation:** `nix/git.nix` (`home.packages`)
 
 ## Terminal Tools
 
-**Implementation:** `home/terminal-tools.nix`
+**Implementation:** `nix/terminal-tools.nix`
 
-`programs.starship` reads `terminal-tools/starship.toml` (single source of
+`programs.starship` reads `config/starship.toml` (single source of
 truth); atuin, direnv (+ nix-direnv), fzf, zoxide and carapace are HM modules
 with bash/zsh integration.
 
@@ -76,7 +76,7 @@ with bash/zsh integration.
 
 ### GPG/PGP
 
-**Implementation:** `home/gpg.nix` (packages + `~/.gnupg/gpg-agent.conf`,
+**Implementation:** `nix/gpg.nix` (packages + `~/.gnupg/gpg-agent.conf`,
 cache TTLs 43200); key generation is imperative (`bootstrap_gpg`).
 
 ### SSH
@@ -90,14 +90,14 @@ idempotent, clipboard hint.
 
 **Service:** https://opencode.ai
 
-**Implementation:** `home/opencode.nix` — tracked config files and the skills
+**Implementation:** `nix/opencode.nix` — tracked config files and the skills
 tree are mapped individually into the real `~/.config/opencode/`;
 `node_modules`/`package.json`/`bun.lock` stay runtime-managed.
 
 **MCP servers (opencode.json):** chrome-devtools-mcp (local wrapper),
 context7, grep.app.
 
-### LLM Command Generator (`local/bin/llm`)
+### LLM Command Generator (`bin/llm`)
 
 **Service:** https://openrouter.ai
 
@@ -108,12 +108,12 @@ Never stored in the repository or the flake.
 
 | Service | Config Location | Managed By |
 |---------|-----------------|------------|
-| Starship | ~/.config/starship.toml | home/terminal-tools.nix |
-| Neovim | ~/.config/nvim | home/nvim.nix |
-| Ghostty | ~/.config/ghostty/config | home/ghostty.nix |
-| Git | ~/.config/git/config | home/git.nix |
+| Starship | ~/.config/starship.toml | nix/terminal-tools.nix |
+| Neovim | ~/.config/nvim | nix/nvim.nix |
+| Ghostty | ~/.config/ghostty/config | nix/ghostty.nix |
+| Git | ~/.config/git/config | nix/git.nix |
 | Git identity | ~/.config/git/personal | unmanaged |
-| OpenCode | ~/.config/opencode | home/opencode.nix |
-| Tmux | ~/.tmux.conf | home/tmux.nix |
-| GPG agent | ~/.gnupg/gpg-agent.conf | home/gpg.nix |
-| Shell rc | ~/.zshrc, ~/.bashrc | home/shell.nix |
+| OpenCode | ~/.config/opencode | nix/opencode.nix |
+| Tmux | ~/.tmux.conf | nix/tmux.nix |
+| GPG agent | ~/.gnupg/gpg-agent.conf | nix/gpg.nix |
+| Shell rc | ~/.zshrc, ~/.bashrc | nix/shell.nix |

@@ -163,7 +163,7 @@ to_dotfilesrc "export VARIABLE=value"
 # $2 - regex test OR line to append
 # $3 - line to append (if $2 is regex test)
 # Usages:
-#   to_file '~/.bashrc' 'export PATH=$HOME/.local/bin:$PATH'
+#   to_file '~/.bashrc' 'export PATH=$HOME/.bin:$PATH'
 #   to_file '~/.bashrc' '\\.my_custom_script' 'source $HOME/.my_custom_script'
 to_file() {
 ```

@@ -8,5 +8,5 @@
     pkgs.tmux
   ];
 
-  home.file.".tmux.conf".source = ../tmux/config/tmux.conf;
+  home.file.".tmux.conf".source = ../config/tmux.conf;
 }

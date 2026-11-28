@@ -96,13 +96,13 @@ Files replaced during activation are preserved with a `.backup` extension.
 
 ## Managed Configuration
 
-All declarative configuration lives in `home/*.nix`, imported by `home/default.nix`:
+All declarative configuration lives in `nix/*.nix`, imported by `nix/default.nix`:
 
 | Module                | Provides                                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `shell.nix`           | bash/zsh, session variables, aliases, zsh history, brew shellenv, Android env, `~/.envrc` escape hatch                    |
 | `terminal-tools.nix`  | starship, atuin, direnv + nix-direnv, fzf, zoxide, carapace, eza/fd/ripgrep/bat/tealdeer/yq/fastfetch/bbrew, cat/cd shims |
-| `local.nix`           | `local/bin` scripts mapped into `~/.local/bin`                                                                            |
+| `local.nix`           | `bin/` scripts (personal, MCP wrappers, `hopencode`) mapped into `~/.local/bin`                                          |
 | `build-tools.nix`     | cmake, pkg-config, python3, stow, unzip, wget (+ xsel/xclip on Linux GUI)                                                 |
 | `git.nix`             | git with included config, gh, gnupg                                                                                       |
 | `gpg.nix`             | gnupg, `~/.gnupg/gpg-agent.conf`                                                                                          |
@@ -113,11 +113,11 @@ All declarative configuration lives in `home/*.nix`, imported by `home/default.n
 | `uv.nix`              | uv + dynamic completions                                                                                                  |
 | `java.nix`            | JDK 17 (Zulu on macOS), `JAVA_HOME`                                                                                       |
 | `opencode.nix`        | opencode + config/skills                                                                                                  |
-| `chrome-devtools.nix` | chromium (Linux), MCP wrappers, `google-chrome` shim (macOS)                                                              |
+| `chrome-devtools.nix` | chromium (Linux), `google-chrome` shim (macOS)                                                                            |
 | `fonts.nix`           | nerd-fonts (Linux)                                                                                                        |
 | `ghostty.nix`         | ghostty (Linux) + config (both platforms)                                                                                 |
 
-Source files referenced by the store (`starship.toml`, `tmux.conf`, LazyVim tree, git configs, `local/bin`, `opencode/config`) stay in the repository as the single source of truth.
+Source files referenced by the store (`config/`, `bin/`) stay in the repository as the single source of truth.
 
 ---
 
@@ -134,7 +134,7 @@ Stateful/interactive steps run from `setup.sh` after the switch:
 - **Nerd Fonts** (macOS: wget-zip into `~/Library/Fonts`, first run — nix fonts do not surface in CoreText)
 - **SSH key** (RSA 4096, only if missing)
 
-`OPENROUTER_API_KEY` (used by `local/bin/llm`) stays a manually-set environment variable and never enters the flake.
+`OPENROUTER_API_KEY` (used by `bin/llm`) stays a manually-set environment variable and never enters the flake.
 
 ---
 
@@ -164,20 +164,23 @@ nix flake check      # evaluates all three targets + formatting
 dotfiles/
 ├── flake.nix            # Home Manager flake (3 targets, hm app, checks, formatter)
 ├── flake.lock           # pinned inputs
-├── home/                # Home Manager modules (default.nix = mkHome)
+├── nix/                 # Home Manager modules (default.nix = mkHome)
 ├── Brewfile             # manual brew cask inventory (macOS)
 ├── setup.sh             # single entry point (nix bootstrap + switch + imperative)
 ├── helpers.sh           # POSIX helpers used by setup.sh
 ├── test.sh              # helper tests
-├── shml/                # terminal markup library (submodule)
-├── local/bin/           # personal scripts (source for home/local.nix)
-├── terminal-tools/      # starship.toml (source)
-├── git/                 # gitconfig, gitignore, git_template (sources)
-├── tmux/config/         # tmux.conf (source)
-├── nvim/lazyvim/        # LazyVim lua tree (source)
-├── ghostty/config       # ghostty config (source)
-├── opencode/config/     # opencode config + skills (source)
-└── chrome-devtools/bin/ # MCP wrappers (source)
+├── shml                 # terminal markup library (sourced by helpers.sh)
+├── bin/                 # executables: personal scripts, MCP wrappers, hopencode
+├── config/              # config sources (deployed by the nix/ modules)
+│   ├── gitconfig        # git config (included by programs.git)
+│   ├── gitignore        # global excludesfile
+│   ├── git_template/    # init.templatedir (hooks)
+│   ├── ghostty          # ghostty config
+│   ├── starship.toml    # starship prompt
+│   ├── tmux.conf        # tmux config
+│   ├── nvim/            # LazyVim lua tree
+│   └── opencode/        # opencode config + skills
+└── README.md
 ```
 
 ---
