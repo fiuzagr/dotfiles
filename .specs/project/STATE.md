@@ -92,6 +92,7 @@ Explored complete codebase structure:
 - **Phase 1 uv:** Migrated to `home/uv.nix` (uv package; dynamic bash/zsh completions verified working and appended to the shell init via `mkAfter`).
 - **Phase 1 java:** Migrated to `home/java.nix` (jdk17 = Zulu on darwin, flat layout verified: `JAVA_HOME` fixed to the nix store home, JDK `bin` added via `sessionPath`; jenv dropped per the Nov 2026 decision, `~/.jenv` state becomes unused).
 - **Phase 1 opencode:** Migrated to `home/opencode.nix` (opencode package from nixpkgs; tracked config files and the skills tree mapped individually via `xdg.configFile` into a real `~/.config/opencode/` — a whole-dir store symlink would be read-only and break runtime `node_modules` installs; `node_modules`/`package.json`/`bun.lock` stay runtime-managed, untracked). The inactive Quotio/ClipProxyAPI blocks were not migrated.
+- **First real switch (Nov 28):** Switch succeeded after removing legacy non-store symlinks (HM refuses to back up symlinks pointing outside the store: `nvim/lua`, `starship.toml`, `.tmux.conf`, `local/bin` shims) and migrating the opencode runtime state (`node_modules`/`package.json`/`bun.lock`) from the repo into the real `~/.config/opencode`. HM writes its git config to `~/.config/git/config` (XDG); the legacy `~/.gitconfig` coexists and still provides identity/signing key, so the interactive identity bootstrap skips. `build-tools.nix` now uses `stdenv.hostPlatform.isLinux`.
 
 ## Recent Changes (Feb 2025)
 
