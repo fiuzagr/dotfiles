@@ -112,7 +112,8 @@ bootstrap_clt() {
   fi
 }
 
-# Install Homebrew when missing (macOS casks remain brew-managed)
+# Sync Homebrew with the Brewfile (macOS): install missing entries,
+# prune packages no longer declared in the Brewfile
 bootstrap_brew() {
   is_macos || return 0
   BREW_PREFIX=$(get_brew_prefix)
@@ -123,8 +124,40 @@ bootstrap_brew() {
     log "Homebrew already installed"
   fi
   eval "$("$BREW_PREFIX"/bin/brew shellenv)"
-  log "Syncing brew packages from Brewfile (install + cleanup)..."
-  brew bundle --file="$DOTFILES_PATH/Brewfile" --cleanup
+
+  log "Syncing brew packages from Brewfile..."
+  if ! brew bundle --file="$DOTFILES_PATH/Brewfile"; then
+    log_error "Failed to sync brew packages from the Brewfile."
+    return 1
+  fi
+
+  declared="$(
+    grep '^cask "' "$DOTFILES_PATH/Brewfile" | cut -d'"' -f2
+    grep '^brew "' "$DOTFILES_PATH/Brewfile" | cut -d'"' -f2
+  )"
+
+  for cask in $(brew ls --cask); do
+    if ! printf '%s\n' "$declared" | grep -qx "$cask"; then
+      log "Uninstalling undeclared cask $cask..."
+      if ! brew uninstall --cask "$cask" >/dev/null 2>&1; then
+        log "Could not uninstall cask $cask; continuing"
+      fi
+    fi
+  done
+
+  for formula in $(brew leaves --installed-on-request); do
+    if ! printf '%s\n' "$declared" | grep -qx "$formula"; then
+      log "Uninstalling undeclared formula $formula..."
+      if ! brew uninstall "$formula" >/dev/null 2>&1; then
+        log "Keeping $formula (still required as a dependency)"
+      fi
+    fi
+  done
+
+  log "Removing orphaned brew dependencies..."
+  if ! brew autoremove; then
+    log_error "brew autoremove failed."
+  fi
 }
 
 # Install the Android SDK components via sdkmanager (macOS, imperative)
