@@ -15,7 +15,7 @@ cask "ngrok"
 cask "notunes"
 cask "omnidisksweeper"
 cask "onyx"
-cask "raycast" if OS.mac?
+cask "raycast"
 cask "sf-symbols"
 cask "stats"
 cask "temurin@17"
