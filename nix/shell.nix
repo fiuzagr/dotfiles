@@ -53,6 +53,11 @@ let
       export PATH
     fi
 
+    if [ -t 0 ] || [ -t 1 ]; then
+      GPG_TTY="$(tty 2>/dev/null)"
+      [ -n "$GPG_TTY" ] && export GPG_TTY
+    fi
+
     if [ -n "$ZSH_VERSION" ]; then
       zle -N fzf-history-widget 2>/dev/null &&
         bindkey '^[r' fzf-history-widget
