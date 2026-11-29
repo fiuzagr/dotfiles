@@ -11,11 +11,14 @@ Nix Home Manager dotfiles for macOS (Apple Silicon) & Linux. POSIX sh for script
 ```bash
 sh setup.sh                       # Full setup (Nix bootstrap + HM switch + imperative)
 sh setup.sh update                # git pull + nix flake update + switch
-nix run .#hm -- switch --flake .#dotfiles-darwin        # Apply HM config directly
-nix run .#hm -- switch --flake .#dotfiles-linux-headless # Headless Linux target
 nix flake check                   # Evaluate all HM targets
 sh test.sh                        # Run tests
 ```
+
+**Apply HM config only via `sh setup.sh` (or `sh setup.sh update`).**
+Never run `nix run .#hm -- switch ...` directly: it fails with
+`USER is "dev", expected "dotfiles"` — setup.sh handles the correct
+activation context.
 
 ### Migration
 

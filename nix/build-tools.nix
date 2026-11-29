@@ -8,6 +8,7 @@
 {
   home.packages = [
     pkgs.cmake
+    pkgs.gnumake
     pkgs.pkg-config
     pkgs.python3
     pkgs.unzip
