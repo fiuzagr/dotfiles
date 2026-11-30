@@ -54,6 +54,7 @@ let
     ./nvim.nix
     ./opencode.nix
     ./shell.nix
+    ./ssh.nix
     ./terminal-tools.nix
     ./tmux.nix
     ./uv.nix
