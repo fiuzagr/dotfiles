@@ -6,9 +6,11 @@
 {
   home.packages = [
     pkgs.bat
+    pkgs.dig
     pkgs.eza
     pkgs.fastfetch
     pkgs.fd
+    pkgs.openssl
     pkgs.ripgrep
     pkgs.tealdeer
     pkgs.jq
