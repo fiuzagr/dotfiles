@@ -12,6 +12,7 @@
     pkgs.fd
     pkgs.openssl
     pkgs.ripgrep
+    pkgs.rsync
     pkgs.tealdeer
     pkgs.jq
     pkgs.yq
